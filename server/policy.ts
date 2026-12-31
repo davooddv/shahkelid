@@ -2,8 +2,8 @@
 // Work runs are read-only on every external platform. Write tools open only for an execution run that is
 // bound to one human-approved action, and only for that action's platform. The workspace's own deny rules
 // (.claude/settings.json) still applies to direct SDK runs; the panel can separately manage the exact approval bridge.
-import { resolve, sep } from 'node:path';
-import { existsSync, readFileSync } from 'node:fs';
+import { basename, dirname, join, resolve, sep } from 'node:path';
+import { existsSync, readFileSync, readdirSync, realpathSync } from 'node:fs';
 import { DATA_DIR } from './db.ts';
 import { connectorKey, connectorLabel } from './capabilities.ts';
 import type { AgentTools } from './registry.ts';
@@ -22,7 +22,7 @@ export type PolicyCtx = { mode: 'work' | 'execute' | 'consult' | 'test'; cwd: st
 export const META_APPROVAL_WRITES = ['ads_create_campaign', 'ads_create_ad_set', 'ads_create_ad', 'ads_create_creative', 'ads_creative_upload_media', 'ads_update_entity'];
 type Decision = { allow: boolean; reason?: string; updatedInput?: Record<string, unknown> };
 
-const SECRET = /(^|[\\/"'\s=])(secrets?[\\/]|\.env\b|\.credentials|mcp-auth|client_secret|adc\.json|\.ssh[\\/]|id_rsa|\.claude\.json|\.npmrc|google\.json)/i;
+const SECRET = /(^|[\\/"'\s=])(secrets?[\\/]|secrets(?=$|["'\s;&|)*])|\.env\b|\.credentials|mcp-auth|client_secret|adc\.json|\.ssh[\\/]|id_rsa|\.claude\.json|\.npmrc|google\.json)/i;
 const BASH_FORBIDDEN: [RegExp, string][] = [
   [SECRET, 'credential files are off limits to agents'],
   [/graph\.facebook\.com|googleads\.googleapis\.com|business\.facebook\.com\/.*api/i, 'ad platforms may only be reached through their connected tools'],
@@ -40,6 +40,35 @@ const isWriteTool = (short: string) => WRITE_VERB.test(short) || !READ_VERB.test
 function inside(path: string, roots: string[]) {
   const p = resolve(path).toLowerCase();
   return roots.some((r) => { const root = resolve(r).toLowerCase(); return p === root || p.startsWith(root + sep); });
+}
+
+/** The real location, so a link inside a client folder cannot lead out of it. A path that does not exist yet keeps its nearest real parent. */
+function realPath(path: string): string {
+  try { return realpathSync(path); } catch { const up = dirname(path); return up === path ? path : join(realPath(up), basename(path)); }
+}
+const PRIVATE_ENTRY = /^(?:secrets?|\.env(?:\..*)?|\.ssh|\.npmrc|\.credentials.*|mcp-auth|.*client_secret.*|.*\.(?:key|pem))$/i;
+/** Folders an agent may read: the client's own, the panel's work and downloaded media, and results the SDK saved because they were long. */
+const readable = (path: string, cwd: string) => inside(path, [realPath(resolve(cwd)), realPath(join(DATA_DIR, 'work')), realPath(join(DATA_DIR, 'creatives'))])
+  || /[\\/]\.claude[\\/]projects[\\/].+[\\/]tool-results([\\/]|$)/i.test(path);
+/** Why a file read, listing or search is refused, or null. A search returns contents from every folder below it, so its starting folder counts as much as a file's name. */
+function readProblem(tool: string, input: any, cwd: string): string | null {
+  const text = (value: unknown) => typeof value === 'string' ? value : '';
+  const path = text(input?.file_path) || text(input?.notebook_path) || text(input?.path);
+  const filter = tool === 'Glob' ? text(input?.pattern) : tool === 'Grep' ? text(input?.glob) : '';
+  if ([path, filter].some(value => SECRET.test(value) || value.split(/[\\/]/).some(part => PRIVATE_ENTRY.test(part)))) return 'credential files are off limits to agents';
+  if ([path, filter].some(value => /^\s*~/.test(value))) return 'agents read only this workspace\'s folder and their own work files';
+  // The fixed part of a pattern such as ../other/** is a location too.
+  const fixed = tool === 'Glob' ? filter.split(/[*?[{]/)[0] : '';
+  const from = realPath(resolve(cwd, path || '.'));
+  const targets = [from, ...(fixed ? [realPath(resolve(from, fixed))] : [])];
+  if (/(^|[\\/])\.\.([\\/]|$)/.test(filter) || !targets.every(target => readable(target, cwd))) return 'agents read only this workspace\'s folder and their own work files';
+  if (targets.some(target => SECRET.test(target.slice(realPath(resolve(cwd)).length)) && inside(target, [realPath(resolve(cwd))]))) return 'credential files are off limits to agents';
+  if (tool === 'Grep') {
+    let entries: string[] = [];
+    try { entries = readdirSync(from); } catch { /* a file, or not there */ }
+    if (entries.some(entry => PRIVATE_ENTRY.test(entry))) return 'this folder also holds credential files. Search knowledge, outputs, research or assets instead';
+  }
+  return null;
 }
 
 /** Most treg lookups cost a fraction of a cent; anything priced above this per call is refused. */
@@ -138,15 +167,16 @@ export function decide(tool: string, input: any, ctx: PolicyCtx): Decision {
 
   switch (tool) {
     case 'Read': case 'Glob': case 'Grep': case 'LS': case 'NotebookRead': {
-      const target = String(input?.file_path ?? input?.path ?? input?.pattern ?? '');
-      return SECRET.test(target) ? deny('credential files are off limits to agents') : allow;
+      const problem = readProblem(tool, input, ctx.cwd);
+      return problem ? deny(problem) : allow;
     }
     case 'Write': case 'Edit': case 'MultiEdit': case 'NotebookEdit': {
       if (ctx.mode === 'consult') return deny('A consultation only reads. Answer from what you know and can read.');
       if (lim && !lim.write) return outside('Writing files');
       const target = String(input?.file_path ?? input?.notebook_path ?? '');
       if (!target || SECRET.test(target)) return deny('that path is off limits');
-      return inside(target, [resolve(ctx.cwd, 'outputs'), resolve(ctx.cwd, 'research'), DATA_DIR])
+      // The database and saved sign-ins sit beside the work folder, so only the work folder itself is open.
+      return inside(realPath(resolve(ctx.cwd, target)), [resolve(ctx.cwd, 'outputs'), resolve(ctx.cwd, 'research'), join(DATA_DIR, 'work')].map(realPath))
         ? allow : deny('Agents write files only under the workspace outputs/ and research/ folders or the run work directory.');
     }
     case 'Bash': case 'PowerShell': {

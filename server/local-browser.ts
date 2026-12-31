@@ -46,7 +46,7 @@ export const pageInScope = (url: URL, authorized: URL[]) => authorized.some(allo
 /** Node's own resolver has no server behind some VPNs and proxies, where Windows itself still finds the address. */
 export async function hostAddresses(name: string, direct: (name: string) => Promise<string[]> = resolve4) {
   const found = await direct(name).catch(() => [] as string[]);
-  return found.length ? found : (await lookup(name, { family: 4, all: true })).map(entry => entry.address);
+  return found.length ? found : [...new Set((await lookup(name, { family: 4, all: true })).map(entry => entry.address))];
 }
 
 export function publicIPv4(address: string) {

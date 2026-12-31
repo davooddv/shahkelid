@@ -145,7 +145,7 @@ function open(campaignId: string): Session {
           const d = inp.tool_name.startsWith('mcp__studio__') ? { allow: true } : ['Read', 'Glob', 'Grep'].includes(inp.tool_name) ? decide(inp.tool_name, inp.tool_input, pctx) : { allow: false, reason: 'The planner only reads client files and writes the brief.' };
           return { hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: d.allow ? 'allow' : 'deny', permissionDecisionReason: (d as any).reason ?? 'Allowed' } } as any;
         }] }] },
-        canUseTool: async (name: string, inp: any) => (name.startsWith('mcp__studio__') || ['Read', 'Glob', 'Grep'].includes(name) ? { behavior: 'allow', updatedInput: inp } : { behavior: 'deny', message: 'Not available to the planner.' }),
+        canUseTool: async (name: string, inp: any) => (name.startsWith('mcp__studio__') || ['Read', 'Glob', 'Grep'].includes(name) && decide(name, inp, pctx).allow ? { behavior: 'allow', updatedInput: inp } : { behavior: 'deny', message: 'Not available to the planner.' }),
         model: choice.model,
         abortController: ac, env: workspaceClaudeEnv(ws.id, settings), stderr: () => {},
         ...(claudePath() ? { pathToClaudeCodeExecutable: claudePath() } : {}),

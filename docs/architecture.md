@@ -45,4 +45,4 @@ Add a business from the workspace menu. The panel can create a dedicated project
 1. Marketing specialists propose advertising changes. You approve one action at a time.
 2. For supported Meta actions, the Execution Operator applies the approved instructions and reads back the result.
 3. New Search campaigns, ad groups, positive keywords and ads are created PAUSED. New Meta campaigns, ad sets and ads are requested PAUSED. The panel refuses deletion. Enabling anything that exists requires its own approved action. Lifting a negative keyword is the only removal available.
-4. Agents cannot read `secrets/`, `.env`, token stores or credential files, and cannot send data out from the shell.
+4. File tools read only the workspace folder and the agent's work files, and refuse `secrets/`, `.env`, token stores and credential files. Shell commands that name those files, upload data or change the system are refused by pattern.

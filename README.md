@@ -74,7 +74,7 @@ These rules are enforced in code and cannot be switched off:
 - Agents are read-only on ad platforms. Write tools open for one approved action at a time.
 - New campaigns, ad sets, ad groups and ads are created paused. Switching one on needs its own approval.
 - The panel never deletes ad entities. Lifting a negative keyword is the only removal.
-- Agents cannot read credential files or send data out from the shell.
+- Agents read only their own business folder and work files. Credential files are refused.
 
 The panel listens on your computer only and has no login in that mode. Hosting it requires a password and HTTPS. It is built for a single owner, so do not share one installation between independent clients. See [Security](SECURITY.md) for details and for how to report a problem.
 

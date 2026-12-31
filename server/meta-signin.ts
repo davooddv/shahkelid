@@ -3,7 +3,7 @@
 // the same OAuth itself: it hands out the sign-in link, the owner opens it wherever Meta is logged in, and pastes back
 // the address the browser lands on. The tokens are written where mcp-remote reads them, so every agent run and check
 // that starts the connector is signed in. No browser is opened on this computer.
-import { createHash } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { auth, type OAuthClientProvider } from '@modelcontextprotocol/sdk/client/auth.js';
@@ -195,7 +195,7 @@ export async function startMetaSignIn(ws: Project, others: Project[] = [], force
     if (!fits) throw new Error('no-client');
     writePrivate(fileOf(bridge, 'client_info.json'), JSON.stringify(fits.info, null, 2));
   }
-  const state = createHash('sha256').update(`${ws.id}:${Date.now()}:${Math.random()}`).digest('hex').slice(0, 32);
+  const state = randomBytes(24).toString('base64url');
   let link: URL | undefined;
   const result = await auth(provider(bridge, state, url => { link = url; }), { serverUrl: bridge.serverUrl, fetchFn: proxiedFetch(bridge.proxy) });
   if (result === 'AUTHORIZED') return { already: true as const, added };

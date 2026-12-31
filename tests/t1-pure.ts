@@ -110,6 +110,25 @@ assert.equal(decide('WebFetch', { url: 'https://example.com' }, ctx('meta-builde
 assert.equal(decide('WebFetch', { url: 'https://example.com' }, ctx('seo-manager')).allow, true);
 assert.equal(decide('Read', { file_path: 'F:/Acme/knowledge/x.md' }, ctx('meta-builder')).allow, true);
 assert.equal(decide('Read', { file_path: 'F:/Acme/secrets/x.json' }, ctx('executor', 'execute')).allow, false);
+{
+  // A real folder with credentials in it: no tool, starting folder, pattern or link may reach them.
+  const { mkdirSync, symlinkSync, writeFileSync } = await import('node:fs'); const { join } = await import('node:path');
+  const { DATA_DIR, SECRETS_DIR } = await import('../server/db.ts');
+  const client = join(DATA_DIR, 'client'), other = join(DATA_DIR, 'other-client'), scope = { ...ctx('asset-producer'), cwd: client };
+  for (const dir of ['knowledge', 'secrets', 'outputs']) mkdirSync(join(client, dir), { recursive: true });
+  mkdirSync(join(other, 'knowledge'), { recursive: true }); writeFileSync(join(client, 'secrets', 'token.json'), '{}'); writeFileSync(join(client, 'knowledge', 'offer.md'), 'offer');
+  const may = (tool: string, input: any) => decide(tool, input, scope).allow;
+  for (const [tool, input] of [['Read', { file_path: join(client, 'knowledge', 'offer.md') }], ['Read', { file_path: 'knowledge/offer.md' }], ['Glob', { pattern: 'knowledge/**/*.md' }], ['Glob', { pattern: '**/*.md', path: client }],
+    ['Grep', { pattern: 'token', path: join(client, 'knowledge') }], ['Grep', { pattern: 'secrets/', path: 'knowledge' }], ['Read', { file_path: join(DATA_DIR, 'work', 'run_1', 'gsc.csv') }], ['Read', { file_path: '/home/me/.claude/projects/x/y/tool-results/long.txt' }],
+    ['Write', { file_path: join(client, 'outputs', 'x.md') }], ['Write', { file_path: join(DATA_DIR, 'work', 'run_1', 'x.md') }]] as const) assert.equal(may(tool, input), true, tool + JSON.stringify(input));
+  for (const [tool, input] of [['Grep', { pattern: '.', path: join(client, 'secrets') }], ['Grep', { pattern: '.', path: client }], ['Grep', { pattern: '.' }], ['Grep', { pattern: '.', path: DATA_DIR }], ['Grep', { pattern: '.', path: SECRETS_DIR }],
+    ['Grep', { pattern: '.', path: join(client, 'knowledge'), glob: 'secrets/**' }], ['Glob', { pattern: 'secrets/*', path: client }], ['Glob', { pattern: '../other-client/**' }], ['Glob', { pattern: join(other, '**') }],
+    ['Read', { file_path: join(other, 'knowledge', 'x.md') }], ['Read', { file_path: 'knowledge/../secrets/token.json' }], ['Read', { file_path: join(DATA_DIR, 'agency.db') }], ['Read', { file_path: join(client, '.env') }], ['Read', { file_path: '~/notes.md' }],
+    ['Write', { file_path: join(DATA_DIR, 'agency.db') }], ['Write', { file_path: join(client, 'outputs', '..', 'secrets', 'x.json') }]] as const) assert.equal(may(tool, input), false, tool + JSON.stringify(input));
+  symlinkSync(join(client, 'secrets'), join(client, 'knowledge', 'linked'), 'junction'); symlinkSync(other, join(client, 'outputs', 'linked'), 'junction');
+  assert.equal(may('Read', { file_path: 'knowledge/linked/token.json' }), false); assert.equal(may('Grep', { pattern: '.', path: 'knowledge/linked' }), false); assert.equal(may('Write', { file_path: join(client, 'outputs', 'linked', 'x.md') }), false);
+  assert.equal(decide('Bash', { command: 'cd secrets && cat *' }, scope).allow, false);
+}
 assert.equal(decide('mcp__agency__propose_action', {}, ctx('asset-producer')).allow, true);
 assert.equal(decide('mcp__keyword-data__search_terms', {}, ctx('asset-producer')).allow, false); // an added connector, not in a writer's list
 assert.equal(decide('mcp__keyword-data__search_terms', {}, ctx('seo-gsc-analyst')).allow, true);
