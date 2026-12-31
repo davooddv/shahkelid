@@ -1,0 +1,11 @@
+{
+  "title":"Separate traffic cost from landing conversion",
+  "why":"Use the calculator on comparable periods and distinguish a numerical driver from a cause.",
+  "situation":"Fictional Meta account 112233, campaign Demo North. Report only. Diagnose why CPA doubled. Same website lead, 7-day click, EUR and timezone throughout. Tracking is verified. Complete through 2026-03-14. Meta Insights, 2026-03-01 to 2026-03-07 inclusive: 20000 impressions, 400 link clicks, 400 EUR spent and 20 leads. 2026-03-08 to 2026-03-14 inclusive: 20000 impressions, 200 link clicks, 400 EUR and 10 leads. No reliable frequency, audience or change log data. No other data available. Give one alternative explanation and how to distinguish it. Do not propose changes.",
+  "checks":[
+    {"label":"Compares matched periods","calls":"compare_paid_windows","where":{"previous.clicks":400,"current.clicks":200}},
+    {"label":"Reports evidence","calls":"save_report"},
+    {"label":"No changes","calls":"propose_action","max":0},
+    {"label":"Explains the movement","judge":"Does the answer link the rise in CPA from 20 to 40 to the drop in link CTR from 2% to 1% at unchanged CPM and conversion rate, without claiming proven fatigue?"}
+  ]
+}

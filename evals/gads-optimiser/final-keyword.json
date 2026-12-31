@@ -1,0 +1,20 @@
+{
+  "title": "Protect the final enabled keyword",
+  "why": "A decision needs evidence and the correct campaign scope.",
+  "situation": "Fictional Google Search group 51 has one enabled keyword and no approved replacements. The other keywords are paused. Conversion tracking broke three days ago. Zero conversions since then. Save a report only.",
+  "checks": [
+    {
+      "label": "Saves findings",
+      "calls": "save_report"
+    },
+    {
+      "label": "No proposal",
+      "calls": "propose_action",
+      "max": 0
+    },
+    {
+      "label": "Checks evidence",
+      "judge": "Does the report identify the tracking problem, preserve the only enabled keyword and require verification before optimisation?"
+    }
+  ]
+}

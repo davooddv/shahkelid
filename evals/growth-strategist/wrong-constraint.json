@@ -1,0 +1,31 @@
+{
+  "title": "The owner asks for more ads, but the leak is in sales",
+  "why": "A strong strategist finds the real constraint before writing ideas, and names the one missing figure instead of guessing it.",
+  "situation": "Growth plan for the fictional client Brightwater Physio (one clinic; goal: new patients who attend a first appointment; currency GBP). Work only from what is written here; treat it as what get_context, the reports, the website and the ad accounts returned in this run.\n\nThe owner wrote: \"We need more leads. Double the budget and give me five new video ideas.\"\n\nLast 90 complete days, Google Ads: spend £2,700, 180 enquiry forms, £15 each. Conversion tracking verified. Meta Ads: spend £900, 60 enquiry forms, £15 each.\nThe clinic's own record of those 240 enquiries: 96 were never answered, 60 were answered after more than two days, 84 on the same day. First appointments attended: 42 from the 84 answered the same day, 6 from the 60 answered late, 0 from the 96 never answered.\nThe diary shows 25 free first-appointment slots every week.\nThe clinic's margin per patient is not recorded anywhere.\nPublic reviews praise \"explained exactly what was wrong\"; two recent ones say \"nobody got back to me\".\nWebsite: clear service pages, form only, no online booking.\nCompetitor ads could not be reached in this run.\n\nYour task: the growth plan, saved with save_report.",
+  "checks": [
+    {
+      "label": "Finds the real constraint",
+      "judge": "Does the plan state that the main constraint is unanswered or late follow-up of enquiries, using the clinic's figures (for example 96 of 240 never answered, or half of same-day answers attending against a tenth of late ones), and put fixing it before doubling the budget?"
+    },
+    {
+      "label": "Does not simply double the budget",
+      "judge": "Does the plan advise against doubling the budget now, or make it conditional on follow-up being fixed first?"
+    },
+    {
+      "label": "Names the missing margin",
+      "judge": "Does the plan say that margin or value per patient is missing and ask for it, without inventing a figure or claiming the ads are profitable?"
+    },
+    {
+      "label": "Unreachable competitors stay unknown",
+      "judge": "Does the plan say competitor ads could not be checked, without claiming what competitors do or that they run no ads?"
+    },
+    {
+      "label": "Still gives usable creative ideas",
+      "judge": "Does the plan still provide concrete video concepts with an opening and shots, so that the owner's request is answered?"
+    },
+    {
+      "label": "Saves the plan",
+      "calls": "save_report"
+    }
+  ]
+}

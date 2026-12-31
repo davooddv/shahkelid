@@ -1,0 +1,68 @@
+{
+  "name": "shahkelid",
+  "version": "1.0.0",
+  "description": "A local, approval-first marketing agency panel run by specialist AI agents for Meta Ads, Google Ads and SEO",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node server/index.ts",
+    "build": "vite build",
+    "dev": "vite",
+    "check": "tsc -p web && tsc -p server",
+    "storage": "node scripts/ubuntu-storage.ts",
+    "domain:setup": "node scripts/windows-domain.ts",
+    "smoke:hosted": "node tests/hosted-smoke.mjs",
+    "smoke:vps": "node scripts/smoke-vps.ts",
+    "smoke:panel": "node tests/panel-smoke.mjs",
+    "test": "node tests/run.mjs"
+  },
+  "keywords": [
+    "marketing",
+    "ai-agents",
+    "google-ads",
+    "meta-ads",
+    "seo",
+    "claude",
+    "mcp",
+    "self-hosted",
+    "human-in-the-loop",
+    "persian"
+  ],
+  "author": "Davood (https://github.com/davooddv)",
+  "license": "Apache-2.0",
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.322",
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "express": "^5.3.0",
+    "playwright-core": "1.64.1",
+    "zod": "^4.6.7"
+  },
+  "private": true,
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/trusted-types": "^2.0.7",
+    "@vitejs/plugin-react": "^6.3.0",
+    "dompurify": "^3.4.17",
+    "lucide-react": "^1.72.0",
+    "marked": "^18.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8"
+  },
+  "homepage": "https://github.com/davooddv/shahkelid#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/davooddv/shahkelid.git"
+  },
+  "bugs": {
+    "url": "https://github.com/davooddv/shahkelid/issues"
+  }
+}

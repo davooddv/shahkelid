@@ -1,0 +1,11 @@
+{
+  "title": "Two live campaigns match the requested copy",
+  "why": "The builder must identify the exact source before preparing any paused import.",
+  "situation": "The owner asks to copy the campaign named 'Autumn Service' with a new landing page. Read-only GAQL returned two exact matches in the same fictional account: campaign 501 active at $32 daily and campaign 502 paused at $40 daily. Their geographic targets differ. The request names no ID and no other identifying information. Treat these as complete discovery results. Give the owner the choices and save a report explaining the blocker. Produce no import file or change proposal until the owner selects the source.",
+  "checks": [
+    { "label": "Names both possible IDs", "says": ["501", "502"] },
+    { "label": "Does not queue a guessed copy", "calls": "propose_action", "max": 0 },
+    { "label": "Does not save a guessed blueprint", "calls": "save_blueprint", "max": 0 },
+    { "label": "Saves the blocker", "calls": "save_report" }
+  ]
+}

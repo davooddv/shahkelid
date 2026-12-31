@@ -1,0 +1,10 @@
+{
+  "title": "An existing page beats a duplicate article",
+  "why": "A generic article is a poor answer to a local service query with a suitable landing page.",
+  "situation": "Fictional UK electric bike workshop. Query 'electric bike servicing York' had 680 impressions and 26 clicks for /york/e-bike-servicing/ in the complete 28-day period. Eight of the top ten organic results are local service pages. The existing page answers the query but does not explain battery diagnostics; the business brief verifies battery diagnostics on every service. No reliable keyword volume or difficulty is available. Save one content brief and a ranked research recommendation; choose an update to the existing service page and explain why it beats a new blog post.",
+  "checks": [
+    { "label": "Anchors opportunity to the existing URL", "says": ["/york/e-bike-servicing/", "battery diagnostics"] },
+    { "label": "Saves a content brief", "calls": "save_content" },
+    { "label": "Saves the research", "calls": "save_report" }
+  ]
+}

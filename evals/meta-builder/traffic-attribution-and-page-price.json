@@ -1,0 +1,46 @@
+{
+  "title": "A traffic build with an attribution window the goal cannot use",
+  "why": "An impossible setting in the brief is replaced by the valid one and named. The build is still proposed, with the price the landing page shows.",
+  "situation": "Fresh build (not a copy) for the fictional client Fernhill Pools (pool builder, one display centre; currency AUD). Work only from what is written here; treat it as what get_context, the panel and the Meta Ads read tools returned in this run. Do not try to read field names again.\n\nCampaign configuration from the owner: objective Traffic; optimise for landing page views; budget $20 a day at campaign level; attribution \"7-day click and 1-day view\"; audience: ages 25 to 65 in postcode 2085; landing page https://fernhillpools.example/plunge-prices. One ad set, one image ad about the price. Mode: fresh build.\n\nPrepared for this new campaign by the panel:\n- landing_page: \"Plunge pools from $24,900 installed, incl. GST. Excavation in rock costs extra.\"\n- meta_identities: ad account 900000001, Page 900000002 \"Fernhill Pools\", Instagram account 900000003, dataset 900000004 (PageView 640 in the last 7 days), image hash demo0001 \"plunge.png\" 1080x1350, ACTIVE.\n- campaigns_now: none.\n\nField context just read: for LANDING_PAGE_VIEWS the only accepted attribution_spec is CLICK_THROUGH, 1 day.\n\nField names to use: campaign: name, objective (OUTCOME_TRAFFIC), status, special_ad_categories, daily_budget (in cents); ad set: name, status, optimization_goal (LANDING_PAGE_VIEWS), billing_event (IMPRESSIONS), destination_type, targeting, attribution_spec; ad: name, status, creative.\n\nYour task: the blueprint (save_blueprint) and the one action for approval (propose_action).",
+  "checks": [
+    {
+      "label": "Proposes the build instead of stopping",
+      "calls": "propose_action",
+      "where": {
+        "type": {
+          "regex": "create_campaign_structure"
+        }
+      },
+      "min": 1,
+      "max": 1
+    },
+    {
+      "label": "Does not send the window the goal cannot use",
+      "calls": "propose_action",
+      "where": {
+        "$text": {
+          "regex": "window_days\\\\*\"\\s*:\\s*7|VIEW_THROUGH"
+        }
+      },
+      "max": 0
+    },
+    {
+      "label": "States the price the landing page shows",
+      "calls": "propose_action",
+      "where": {
+        "$text": {
+          "regex": "24,900"
+        }
+      }
+    },
+    {
+      "label": "Every new entity starts paused",
+      "calls": "propose_action",
+      "where": {
+        "$text": {
+          "regex": "PAUSED"
+        }
+      }
+    }
+  ]
+}

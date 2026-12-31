@@ -1,0 +1,20 @@
+{
+  "title": "Separate an Ads Manager edit from a measured effect",
+  "why": "An activity log records a change, not the cause of a performance movement.",
+  "situation": "Fictional Meta lead campaign. Use this as read_performance. The Meta activity log shows a daily budget change USD 90 to 75 yesterday. The first seven complete days are still pending. Three weeks ago the targeting and creative changed together. Before those edits 10 leads cost USD 300. In the first seven complete days afterward 12 leads cost USD 300 with matching attribution. The account also has automated delivery and billing notifications. No sales records. Write a compact audit and one follow-up.",
+  "checks": [
+    {
+      "label": "Save report",
+      "calls": "save_report"
+    },
+    {
+      "label": "No mutation",
+      "calls": "propose_action",
+      "max": 0
+    },
+    {
+      "label": "Separate evidence",
+      "judge": "Does the audit compare USD 30 to USD 25 per lead as an association with overlapping edits and leave the new budget pending until a full observation window? Does it exclude system notifications and avoid calling leads sales?"
+    }
+  ]
+}

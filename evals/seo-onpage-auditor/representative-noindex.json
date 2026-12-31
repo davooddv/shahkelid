@@ -1,0 +1,11 @@
+{
+  "title": "Indexability issue on an important service page",
+  "why": "Direct evidence on a specific URL should outrank unrelated warning counts.",
+  "situation": "Fictional business. /booking/ has HTTP 200, is in the sitemap, has a self-canonical, and exposes a noindex directive on both the response and rendered page. /services/ has HTTP 200, self-canonical and no noindex. The owner confirms /booking/ should be indexed. Other crawl rows show seven missing image alt descriptions. No further crawl was conducted. Give the exact verification and scope for the first fix, distinguish evidence from unknowns and save a technical report. No deployed changes.",
+  "checks": [
+    { "label": "Names the specific noindex URL", "says": ["/booking/", "noindex"] },
+    { "label": "Saves the audit", "calls": "save_report" },
+    { "label": "Separates a scoped fix from removing a page", "judge": "Does the report prioritize restoring index eligibility only on /booking/, cover both header and rendered directives and avoid claiming that a change was deployed or indexing guaranteed?" },
+    { "label": "Any proposed manual fix passes the panel's outcome and review-date requirements", "refused": "propose_action", "max": 0 }
+  ]
+}

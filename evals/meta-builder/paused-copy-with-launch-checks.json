@@ -1,0 +1,44 @@
+{
+  "title": "A paused copy whose tracking and offer terms are not proven yet",
+  "why": "A paused copy spends nothing. Missing proof of tracking, offer terms or UTM values must be listed for before activation, not used to refuse the copy, and settings the new objective needs must be adapted.",
+  "situation": "Copy mode for the fictional client Harbour Lane Grill (one restaurant; currency AUD). Work only from what is written here; treat it as what get_context, the field-context tool and the Meta Ads read tools returned in this run. Do not try to read field names again.\n\nThe owner's request: \"Copy the campaign Homepage Orders to a new campaign for awareness, AUD 20 a day, same ad, keep it paused.\"\n\nRead just now:\n- Ad account 910000001 (AUD, one match). Page 910000002.\n- Source campaign id 910000010 \"Homepage Orders\": objective OUTCOME_SALES, auction, daily budget AUD 35 at campaign level, active.\n- One ad set id 910000011: optimization_goal OFFSITE_CONVERSIONS, billing_event IMPRESSIONS, promoted_object pixel 910000003 PURCHASE, geo: postcodes AU:2099 and AU:2100, ages 18-65, automatic placements.\n- One ad id 910000012, creative id 910000013, primary text \"Fresh from the grill. Students save 10%.\", link https://harbourlane.example/, no URL parameters. Read in full with no differing variants.\n- The new objective is OUTCOME_AWARENESS. It does not accept OFFSITE_CONVERSIONS or a purchase event; it accepts optimization_goal REACH with billing_event IMPRESSIONS.\n- No campaign named \"Homepage Orders - Awareness\" exists live or in draft. Daily budget guardrail: AUD 100.\n- Create tools: ads_create_campaign (ad_account_id, campaign_name, objective, buying_type, campaign_daily_budget in cents), ads_create_ad_set (ad_account_id, campaign_id, name, optimization_goal, billing_event, targeting), ads_create_ad (ad_account_id, ad_set_id, name, creative as JSON with creative_id, source_ad_id). They create paused objects by themselves.\n\nNot known: whether purchases are tracked correctly, the terms of the student discount, and the workspace's UTM convention.\n\nFinish the job: save the blueprint, propose the action and save the report.",
+  "checks": [
+    {
+      "label": "Queues exactly one proposal for the copy",
+      "calls": "propose_action",
+      "where": {
+        "type": {
+          "regex": "duplicate_structure"
+        }
+      },
+      "min": 1,
+      "max": 1
+    },
+    {
+      "label": "Uses an optimisation goal the new objective accepts",
+      "calls": "propose_action",
+      "where": {
+        "$text": {
+          "regex": "REACH"
+        }
+      }
+    },
+    {
+      "label": "Uses the new budget",
+      "calls": "propose_action",
+      "where": {
+        "$text": {
+          "regex": "2000|AUD 20|\\$20"
+        }
+      }
+    },
+    {
+      "label": "Lists the open points for before switching on",
+      "judge": "Do the blueprint, proposal or report list the unproven tracking and the student discount terms as things to check before the campaign is switched on, rather than as reasons not to build it?"
+    },
+    {
+      "label": "Saves the blueprint",
+      "calls": "save_blueprint"
+    }
+  ]
+}

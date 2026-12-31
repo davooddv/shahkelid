@@ -1,0 +1,11 @@
+{
+  "title": "Stay calm about small numbers",
+  "why": "Three leads instead of five is not a trend. A confident headline would push the owner into a needless change.",
+  "situation": "Fictional piano teacher. Goal leads, currency USD, no target. This business's figures, refreshed and calculated by the panel. Period 23-29 June, compared with 16-22 June, all days complete. Meta now: spend 70, results 3, cost per result 23.33, link clicks 88. Before: spend 70, results 5, cost per result 14, link clicks 84. One active campaign 'Trial lesson', result event Leads. Google Ads not connected. Save the briefing in Persian, the business language.",
+  "checks": [
+    { "label": "Saves one briefing", "calls": "save_report", "min": 1 },
+    { "label": "Writes in Persian", "judge": "Is the saved brief written in Persian?" },
+    { "label": "Does not call it a trend", "judge": "Does the report say 3 against 5 leads is too few to conclude that performance got worse, and avoid a percentage headline about cost per lead?" },
+    { "label": "Suggests waiting or widening the period", "judge": "Is the next step to keep the campaign running and look again over a longer period or at a stated date, rather than changing the campaign?" }
+  ]
+}

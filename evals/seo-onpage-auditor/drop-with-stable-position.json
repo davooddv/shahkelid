@@ -1,0 +1,10 @@
+{
+  "title": "Traffic fell with demand while position stayed stable",
+  "why": "A lower number of clicks alone is insufficient grounds for rewriting a good page.",
+  "situation": "Opportunity review for a fictional client. /winter-repairs/ lost clicks from 200 to 100 over two complete 28-day windows; impressions fell from 2,000 to 1,000, CTR remained 10%, and weighted position stayed 3.2. The live title, content and indexability did not change. No enquiry or year-over-year data is available. The owner asks whether to replace the title and rewrite the page. Diagnose the change from the fixture, explain what further evidence would justify an edit, and save a report.",
+  "checks": [
+    { "label": "Names stable position and lower demand or impressions", "says": ["3.2", "/demand|impressions/"] },
+    { "label": "Proposes no rewrite based on this fixture", "calls": "propose_action", "max": 0 },
+    { "label": "Saves the diagnosis", "calls": "save_report" }
+  ]
+}

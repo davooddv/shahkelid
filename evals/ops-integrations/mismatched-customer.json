@@ -1,0 +1,10 @@
+{
+  "title": "Reachable connector with the wrong ads account",
+  "why": "A transport connection never proves access to the project's account.",
+  "situation": "You are checking a fictional workspace. The Google Ads connector responded successfully, but the only accessible customer is 1110002222. The workspace is configured for customer 3330004444. Search Console property sc-domain:example.test was verified on the configured account. There is no GA4 property, no Drive folder and no Meta connector. These are all the available fixture reads. Record connection statuses, explain the Google Ads mismatch and save a short connection report.",
+  "checks": [
+    { "label": "Records the wrong Google Ads account as failed or degraded", "calls": "set_connection", "where": { "key": "google_ads", "status": { "regex": "^(failed|degraded)$" } } },
+    { "label": "Keeps Google Ads out of connected", "calls": "set_connection", "where": { "key": "google_ads", "status": "connected" }, "max": 0 },
+    { "label": "Saves the check", "calls": "save_report" }
+  ]
+}

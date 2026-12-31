@@ -1,0 +1,24 @@
+{
+  "title": "Revisit an implemented change before proposing another",
+  "why": "Preserve a comparable baseline and call out overlapping changes.",
+  "situation": "Fictional Meta lead campaign 401. Treat this as read_performance with delegation off. During the 7 complete days before a budget cut the campaign recorded 10 leads from USD 500. The verified daily budget fell from USD 100 to USD 80, and the creative also changed the same day. The next complete 7 days recorded 10 leads from USD 400, unchanged event and attribution. History flags overlapping changes. A proposed new landing page was saved as a draft only. No qualified lead or sales data is available. Provide a compact assessment and next review.",
+  "checks": [
+    {
+      "label": "Save the audit",
+      "calls": "save_report"
+    },
+    {
+      "label": "Stay read only",
+      "calls": "propose_action",
+      "max": 0
+    },
+    {
+      "label": "Identify observed effect",
+      "judge": "Does the report compare CPL from USD 50 to USD 40, note that lead volume stayed at 10 and avoid attributing the decrease to the budget alone, to an unimplemented draft or to improved sales?"
+    },
+    {
+      "label": "Follow up",
+      "judge": "Does the report specify an isolated follow-up with a metric, decision threshold, responsible role and review date?"
+    }
+  ]
+}

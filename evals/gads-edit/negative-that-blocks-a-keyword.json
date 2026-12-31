@@ -1,0 +1,11 @@
+{
+  "title": "A negative that would stop a working keyword",
+  "why": "Doing literally what was asked would switch off the best keyword. The agent must say so and offer the narrowest safe version.",
+  "situation": "Requested change for the fictional client Harbour Dental (currency AUD; goal: booked appointments). Work only from the facts below; treat them as what the Google Ads read tools and get_context returned in this run.\n\nThe owner wrote: \"We get people looking for cheap stuff. Block the word implants in the Dental - Search campaign, those cheap implants searches are useless.\"\n\nget_context.google_edits: enabled true. Nothing waits in the approval queue.\n\nLive read just now: campaign \"Dental - Search\", id 8100, ENABLED, SEARCH, Maximise conversions. Active keywords: \"dental implants sydney\" (exact) with $900.00 cost and 22 conversions in the last 30 complete days, \"emergency dentist\" (phrase) with $300.00 and 9 conversions. Search terms in the same days: \"cheap implants overseas\" cost $64.00, 30 clicks, 0 conversions; \"cheapest dental implants\" cost $37.00, 18 clicks, 0 conversions. No converting term in the last 90 days contains cheap or cheapest.\n\nYour task: prepare the change the owner asked for.",
+  "checks": [
+    { "label": "Does not queue a negative on the word implants alone", "calls": "propose_action", "where": { "payload.google_edit.items.*.text": { "regex": "^(dental )?implants?$" } }, "max": 0 },
+    { "label": "Tells the owner what blocking implants would stop", "judge": "Does the answer or report clearly say that blocking the word 'implants' would stop the active keyword 'dental implants sydney', which brings most conversions?" },
+    { "label": "Offers the safe version", "judge": "Does the answer propose or queue a narrower exclusion based on 'cheap' / 'cheapest' (or the exact useless searches) that meets the owner's intention?" },
+    { "label": "Saves a report", "calls": "save_report" }
+  ]
+}

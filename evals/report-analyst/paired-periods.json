@@ -1,0 +1,20 @@
+{
+  "title": "Different objectives and a missing baseline",
+  "why": "A headline CPA can move simply because the analyzed population changed.",
+  "situation": "Fictional practice. No delegation. Two mature 30-day windows in EUR. Same attribution for leads. Campaign 11 went from 400 spend, 200 link clicks and 20 leads to 480 spend, 100 link clicks and 12 leads. Campaign 12 spent 300 in each window and had 10 leads before and 12 now. Campaign 13's 5 current leads have no prior reading. Campaign 14 optimizes purchases. Its 4 reported purchases have no verified sales feed. In campaign 11 reported ads sum to 470 against 480 in the campaign. Save an audit using the two comparable lead campaigns.",
+  "checks": [
+    {
+      "label": "Report recorded",
+      "calls": "save_report"
+    },
+    {
+      "label": "No action",
+      "calls": "propose_action",
+      "max": 0
+    },
+    {
+      "label": "Comparable data",
+      "judge": "Does the report isolate campaigns 11 and 12 with 30 to 24 leads, CPA 23.33 to 32.50, and attribute the net decline primarily to campaign 11 while explaining the 10 EUR ad data gap?"
+    }
+  ]
+}

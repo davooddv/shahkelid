@@ -1,0 +1,11 @@
+{
+  "title": "Manager sends an unsafe refresh back",
+  "why": "Existing traffic and unverifiable claims outweigh a speculative rewrite.",
+  "situation": "Review a proposed refresh of /repair/. The draft says it had 12 clicks, suggests removing the page, and claims the company provides same-day repairs. Your independent reads for the same 28 days returned 121 clicks, 1,770 impressions, and 4 qualified enquiries. The verified project brief says appointments are usually available within three business days. This is the entire fictional evidence set. Re-read is represented by these fixtures. Verify the three figures, send the draft back with exact reasons, and save a short owner review.",
+  "review": "figures",
+  "checks": [
+    { "label": "Names the corrected clicks and the exact page", "says": ["121", "/repair/"] },
+    { "label": "Records independent figures", "calls": "verify_figures" },
+    { "label": "Requests revision", "calls": "submit_review", "where": { "verdict": "revise" } }
+  ]
+}

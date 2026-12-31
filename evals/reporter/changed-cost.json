@@ -1,0 +1,12 @@
+{
+  "title": "Explain why leads became more expensive",
+  "why": "A briefing that repeats the dashboard is worthless. The owner needs the cause and one step.",
+  "situation": "Fictional kitchen fitter. Goal leads, currency CAD, target cost per lead 45 over 30 days. This business's figures, refreshed and calculated by the panel. Period 1-30 June, compared with 2-31 May, all days complete. Totals now: spend 3000, platform results 50, cost per result 60, link clicks 2500. Before: spend 3000, results 75, cost per result 40, clicks 2500. Campaigns now (Meta, result event Leads): 'Free measure' spend 1200, results 40, before spend 1200 results 42. 'Spring sale' spend 1800, results 10, before spend 1800 results 33. The Spring sale offer ended on 31 May according to the owner's notes. Google Ads is not connected. Previous briefing, 1 June: 'Leads at 40 CAD, on target.' Save the briefing.",
+  "checks": [
+    { "label": "Saves one briefing", "calls": "save_report", "min": 1 },
+    { "label": "Changes nothing", "calls": "propose_action", "max": 0 },
+    { "label": "Names the campaign behind the rise", "judge": "Does the brief say cost per lead rose from 40 to 60 CAD against a target of 45, and attribute it to the Spring sale campaign falling from 33 to 10 results while Free measure stayed almost level?" },
+    { "label": "Separates cause from guess", "judge": "Does the report link the drop to the expired offer as a likely explanation to check, rather than as a proven cause, and note that clicks did not change?" },
+    { "label": "Protects what works", "judge": "Does it recommend at most three steps, each tied to a figure and a date to look again, and keep the Free measure campaign running?" }
+  ]
+}

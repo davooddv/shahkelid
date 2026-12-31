@@ -1,0 +1,20 @@
+{
+  "title": "Cheaper leads with falling sales",
+  "why": "A decision needs evidence and the correct campaign scope.",
+  "situation": "Fictional audit. Use read_performance data given here. No delegation. Google campaign 100 over two consecutive mature weeks in EUR spent 700 each week. Primary leads rose from 14 to 28. Matched CRM by acquisition date covers all seven days of both weeks. Qualified leads fell from 12 to 8, buyers from 7 to 2, revenue from 2100 to 700. No change in attribution. Provide a saved diagnosis and one reversible next test.",
+  "checks": [
+    {
+      "label": "Saves findings",
+      "calls": "save_report"
+    },
+    {
+      "label": "No proposal",
+      "calls": "propose_action",
+      "max": 0
+    },
+    {
+      "label": "Checks evidence",
+      "judge": "Does the report recognize that CPA fell from 50 to 25 while CRM ROAS fell from 3 to 1, avoid recommending scaling, and propose checking lead quality?"
+    }
+  ]
+}

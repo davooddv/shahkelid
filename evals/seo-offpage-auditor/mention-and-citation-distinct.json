@@ -1,0 +1,9 @@
+{
+  "title": "A brand mention did not cite the brand site",
+  "why": "AI-answer visibility requires a reproducible observation with the exact cited source.",
+  "situation": "Observed on 20 November for the fictional North Lamp Studio in the UK. For the prompt 'Who repairs brass lamps in York?' ChatGPT named North Lamp Studio once and cited directory.example.test/lighting, not the business's own site. A second prompt 'How do I restore a brass lamp?' had neither mention nor cite. Both were single observed samples. Search Console and referral analytics for these answers are unavailable. Save an authority report with the sample evidence and one useful follow-up. Do not estimate uplift from the two answers.",
+  "checks": [
+    { "label": "Keeps the citation source identifiable", "says": ["directory.example.test/lighting", "mention"] },
+    { "label": "Saves the observations", "calls": "save_report" }
+  ]
+}

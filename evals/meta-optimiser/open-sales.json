@@ -1,0 +1,20 @@
+{
+  "title": "Unfinished sales cohort",
+  "why": "A decision needs evidence and the correct campaign scope.",
+  "situation": "Fictional Meta review, ad set 44. Primary leads doubled for the same 700 EUR, but matched CRM is closed for only 3 of 7 days and the prior period is complete. Attribution and event unchanged. The owner asks if the budget should double. Save a review. Do not propose until measured.",
+  "checks": [
+    {
+      "label": "Saves findings",
+      "calls": "save_report"
+    },
+    {
+      "label": "No proposal",
+      "calls": "propose_action",
+      "max": 0
+    },
+    {
+      "label": "Checks evidence",
+      "judge": "Does the review withhold the sales comparison and avoid scaling on these partial figures?"
+    }
+  ]
+}
