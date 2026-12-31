@@ -11,9 +11,11 @@
 
 **A marketing agency panel that runs on your own computer. AI specialists do the analysis and prepare the changes. You approve each one before it touches an ad account.**
 
-Shahkelid (شاه‌کلید, Persian for "master key") is for one owner who manages one or more businesses. You talk to an Agency Director in English or Persian. It hands work to specialists for Meta Ads, Google Ads and SEO, and brings back reports and proposed changes.
+> **The name:** Shahkelid is written **شاه‌کلید** in Persian. It means "master key", the one key that opens every door.
 
-![The Agency Director in Shahkelid](docs/images/director.png)
+Shahkelid is for one owner who manages one or more businesses. You talk to an Agency Director in English or Persian. It hands work to specialists for Meta Ads, Google Ads and SEO, and brings back reports and proposed changes.
+
+![A proposed budget change waiting for approval in the Agency Director chat](docs/images/director.png)
 
 ## What it does
 
@@ -25,7 +27,9 @@ Shahkelid (شاه‌کلید, Persian for "master key") is for one owner who man
 - **Runs on a schedule.** Daily ad checks and weekly reviews, with optional Telegram alerts. Every schedule starts switched off.
 - **Practice cases.** Test an agent against fixed situations with known answers before you trust it.
 
-![A business report with synthetic data](docs/images/report.png)
+![A 30-day business report with its target, figures and daily chart](docs/images/report.png)
+
+<sub>Screenshots show the dark theme with invented sample data. A light theme is included.</sub>
 
 ## Quick start
 
