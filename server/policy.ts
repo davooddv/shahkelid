@@ -37,9 +37,11 @@ export const hostedBuiltinTools = (tools: string[]) => hostedPanel() ? tools.fil
 const READ_VERB = /(^|[_-])(get|list|read|search|insights|library|check|report|find|inspect|preview|metadata|status|query|trace|convert|context|fetch|describe|lookup|snapshot|screenshot|navigate|lighthouse|performance|emulate|resize|new|select|close|wait)([_-]|$)/i;
 const isWriteTool = (short: string) => WRITE_VERB.test(short) || !READ_VERB.test(short);
 
+// Linux keeps Client and client apart, so only Windows and macOS compare without case.
+const place = (path: string) => ['win32', 'darwin'].includes(process.platform) ? resolve(path).toLowerCase() : resolve(path);
 function inside(path: string, roots: string[]) {
-  const p = resolve(path).toLowerCase();
-  return roots.some((r) => { const root = resolve(r).toLowerCase(); return p === root || p.startsWith(root + sep); });
+  const p = place(path);
+  return roots.some((r) => { const root = place(r); return p === root || p.startsWith(root + sep); });
 }
 
 /** The real location, so a link inside a client folder cannot lead out of it. A path that does not exist yet keeps its nearest real parent. */

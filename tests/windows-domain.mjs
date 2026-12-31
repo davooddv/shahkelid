@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { once } from 'node:events';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { request } from 'node:http';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
@@ -15,7 +15,8 @@ import { isolatedEnv } from './isolated-env.mjs';
 for (const name of ['http://example.org','a.test:80','*.a.test','a.test/api','user@a.test','localhost','127.0.0.1','a.test#f'])
   assert.throws(()=>desktopOrigin(name));
 assert.equal(desktopOrigin('HTTPS://Panel.Example.ORG/'),'https://panel.example.org');
-const dir = mkdtempSync(join(tmpdir(),'aos-domain-'));
+// The temporary folder can be a short 8.3 name such as RUNNER~1, which the panel refuses as a project folder.
+const dir = realpathSync.native(mkdtempSync(join(tmpdir(),'aos-domain-')));
 const env = isolatedEnv(dir);
 const host = 'panel.example.org';
 const origin = 'https://' + host;

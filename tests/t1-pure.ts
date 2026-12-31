@@ -10,7 +10,7 @@ const sd = await import(SRV + 'schedule-due.ts');
 const { composioHelpRequest, credentialSetup, quickSetup } = await import(SRV + 'connection-setup.ts');
 const { codexActivity } = await import(SRV + 'codex-desk.ts');
 let n = 0; const ok = (name: string) => { n++; console.log('ok  ', name); };
-const cwd = 'F:/Acme';
+const cwd = process.platform === 'win32' ? 'F:/Acme' : '/srv/Acme';
 
 const businesses = [{ id: 'one', name: 'First Business' }, { id: 'two', name: 'فروشگاه دوم' }];
 assert.deepEqual(deskTarget('@ first  business: status', 'two', businesses), { business: businesses[0], matches: [businesses[0]], text: 'status', issue: null });
@@ -103,13 +103,13 @@ d = decide('Bash', { command: 'python count.py' }, ctx('meta-strategist'));
 assert.equal(d.allow, false); assert.match(d.reason, /Running scripts is not part of this role/); assert.match(d.reason, /ask_colleague/);
 assert.equal(decide('Bash', { command: 'python count.py' }, ctx('asset-producer')).allow, true);
 ok('an agent without scripts calling Bash is refused; one with scripts is allowed');
-assert.equal(decide('Write', { file_path: 'F:/Acme/outputs/ads/x.md' }, ctx('meta-manager')).allow, false);
-assert.equal(decide('Write', { file_path: 'F:/Acme/outputs/ads/x.md' }, ctx('asset-producer')).allow, true);
-assert.equal(decide('Write', { file_path: 'F:/Acme/knowledge/x.md' }, ctx('asset-producer')).allow, false); // the old folder rule still applies
+assert.equal(decide('Write', { file_path: cwd + '/outputs/ads/x.md' }, ctx('meta-manager')).allow, false);
+assert.equal(decide('Write', { file_path: cwd + '/outputs/ads/x.md' }, ctx('asset-producer')).allow, true);
+assert.equal(decide('Write', { file_path: cwd + '/knowledge/x.md' }, ctx('asset-producer')).allow, false); // the old folder rule still applies
 assert.equal(decide('WebFetch', { url: 'https://example.com' }, ctx('meta-builder')).allow, false);
 assert.equal(decide('WebFetch', { url: 'https://example.com' }, ctx('seo-manager')).allow, true);
-assert.equal(decide('Read', { file_path: 'F:/Acme/knowledge/x.md' }, ctx('meta-builder')).allow, true);
-assert.equal(decide('Read', { file_path: 'F:/Acme/secrets/x.json' }, ctx('executor', 'execute')).allow, false);
+assert.equal(decide('Read', { file_path: cwd + '/knowledge/x.md' }, ctx('meta-builder')).allow, true);
+assert.equal(decide('Read', { file_path: cwd + '/secrets/x.json' }, ctx('executor', 'execute')).allow, false);
 {
   // A real folder with credentials in it: no tool, starting folder, pattern or link may reach them.
   const { mkdirSync, symlinkSync, writeFileSync } = await import('node:fs'); const { join } = await import('node:path');
@@ -198,7 +198,7 @@ const cases: [string, any][] = [
   ['mcp__meta-ads__ads_create_campaign', { name: 'x' }], ['mcp__meta-ads__ads_create_campaign', { status: 'ACTIVE' }], ['mcp__meta-ads__ads_update_ad_set', { daily_budget: 20000 }],
   ['mcp__meta-ads__ads_update_ad_set', { daily_budget: 5000 }], ['mcp__meta-ads__ads_delete_ad', {}], ['mcp__meta-ads__ads_activate_ad', {}], ['mcp__meta-ads__ads_get_ad_entities', {}],
   ['mcp__google-ads__search_search', {}], ['mcp__chrome-devtools__click', {}], ['mcp__chrome-devtools__take_snapshot', {}], ['mcp__rem__x', {}], ['mcp__keyword-data__get_x', {}], ['mcp__keyword-data__create_x', {}],
-  ['mcp__make__scenario_run', {}], ['Bash', { command: 'ls' }], ['Bash', { command: 'curl -X POST https://x' }], ['Write', { file_path: 'F:/Acme/outputs/x.md' }], ['Write', { file_path: 'F:/Acme/x.md' }],
+  ['mcp__make__scenario_run', {}], ['Bash', { command: 'ls' }], ['Bash', { command: 'curl -X POST https://x' }], ['Write', { file_path: cwd + '/outputs/x.md' }], ['Write', { file_path: cwd + '/x.md' }],
   ['Read', { file_path: 'a.md' }], ['Read', { file_path: 'secrets/google.json' }], ['WebFetch', {}], ['WebSearch', {}], ['Skill', {}], ['BashOutput', {}], ['AskUserQuestion', {}], ['Nope', {}]];
 for (const [tool, input] of cases) {
   const a = decide(tool, input, exA), b = decide(tool, input, exB), c = decide(tool, input, exNone);
@@ -213,7 +213,7 @@ assert.equal(decide('Bash', { command: 'ls' }, { mode: 'work', cwd }).allow, tru
 ok('no tools list (Desk, planner): unchanged');
 // consult mode: never files or scripts, even for a role that has them
 assert.equal(decide('Bash', { command: 'ls' }, ctx('asset-producer', 'consult')).allow, false);
-assert.equal(decide('Write', { file_path: 'F:/Acme/outputs/x.md' }, ctx('asset-producer', 'consult')).allow, false);
+assert.equal(decide('Write', { file_path: cwd + '/outputs/x.md' }, ctx('asset-producer', 'consult')).allow, false);
 assert.equal(decide('mcp__meta-ads__ads_update_campaign', {}, ctx('meta-optimiser', 'consult')).allow, false);
 ok('consult mode: no files, no scripts, no writes');
 
