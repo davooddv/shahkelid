@@ -1,0 +1,26 @@
+.mh{display:grid;grid-template-columns:minmax(0,1fr);padding:17px 19px;gap:8px;min-width:0;background:var(--raised);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-1);font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+.mh :is(header,h3,button,.mh-summary,.mh-heading,.mh-note,.mh-entity,.mh-pending,.mh-window,summary,.mh-note span){display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.mh header,.mh-heading,.mh-window{justify-content:space-between}
+.mh h3{margin:0;font-size:16px}
+.mh h3 svg,.mh-heading b{color:var(--accent-ink)}
+.mh button,.mh summary{cursor:pointer;color:var(--accent-ink);font:inherit;font-weight:600;font-size:12px}
+.mh button{justify-self:center;border:none;border-radius:8px;background:var(--accent-wash);padding:7px 10px}
+.mh button:disabled{opacity:.65}
+.mh small{color:var(--ink-2);font-size:12px}
+.mh-summary>span,.mh-note span{border-radius:6px;padding:3px 7px;background:var(--sunken);font-size:12px}
+.mh-summary small,.mh-pending small{margin-inline-start:auto}
+.mh-item{padding:12px 0 2px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+.mh-entity strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.mh-pair{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:12px;align-items:center}
+.mh-pair bdi{display:block;font-weight:650;font-size:15px}
+.mh-bars{display:grid;gap:4px;direction:ltr}
+.mh-bars i{border-radius:4px;background:var(--ink-3);height:6px}
+.mh-bars i+i{height:9px;background:var(--accent)}
+.mh-better,.mh-worse{background:var(--good-wash);color:var(--good);padding:5px;border-radius:6px}
+.mh-worse,.mh-warning{background:var(--warn-wash);color:var(--warn)}
+.mh-warning{padding:8px;border-radius:8px}
+.mh-note:empty{display:none}
+.mh-event{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px;padding-block:6px}
+.mh-window,.mh-event{font-size:12px;border-top:1px solid var(--line);padding-block:7px}
+.mh details[open] summary{margin-bottom:8px}
+@media(max-width:700px){.mh{padding:12px}.mh h3{font-size:14px}.mh-pair{gap:7px}.mh-pending small,.mh-summary small{margin:0}.mh-entity{flex-wrap:nowrap}.mh-event{grid-template-columns:auto minmax(0,1fr)}.mh-event small{grid-column:2}}

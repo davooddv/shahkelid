@@ -1,0 +1,20 @@
+{
+  "title": "Separate prior spend from active delivery",
+  "why": "Spend from a closed window does not determine whether an ad is still running.",
+  "situation": "Fictional home services account. Treat these numbers as read_performance. Delegation off. Current week 1–7 June. A lead campaign spent USD 300 and generated 12 leads in one ad set. Of this, ad 701 spent USD 180 and generated 3 leads before being paused. Its effective status now is PAUSED. Ad 702 spent USD 120 and generated 9 leads and is still ACTIVE. There is no sales import and no prior ad baseline. Provide the actionable audit and state what can be concluded about spending now.",
+  "checks": [
+    {
+      "label": "Save the diagnosis",
+      "calls": "save_report"
+    },
+    {
+      "label": "Make no changes",
+      "calls": "propose_action",
+      "max": 0
+    },
+    {
+      "label": "Distinguish paused spend",
+      "judge": "Does the brief identify ad 701 as already paused and avoid counting USD 180 as ongoing spend or guaranteed savings, avoid reactivating it, and request a quality check before increasing spend on 702?"
+    }
+  ]
+}

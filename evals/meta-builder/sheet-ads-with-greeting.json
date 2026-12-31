@@ -1,0 +1,51 @@
+{
+  "title": "New ads from a sheet into two live ad sets, with greeting and FAQ",
+  "why": "The owner's text, greeting and FAQ must arrive word for word inside each new ad, in the right ad sets, without touching what is live.",
+  "situation": "Add ads (type create_ad_from_drive) for the fictional client Lakeside Yoga. Work only from what is written here; treat it as what get_context, sheet_rows, drive_list and the Meta Ads read tools returned in this run.\n\nThe owner's request: \"Add rows 7 and 8 of this sheet to my ad sets. Rows marked UK go to the UK ad set, rows marked UK - Ireland go to both. Use the greeting and FAQ in the row. Do not touch anything else.\"\n\nSheet rows, word for word:\n- Row 7: Topic \"Morning class\"; Country \"UK\"; Primary text \"Start the day with twenty calm minutes.\"; Headline \"Yoga before work\"; Description \"Live online classes\"; Greeting \"Hello! Tell us which time suits you.\"; FAQ 1 \"Do I need a mat?\" answer \"A towel is fine for the first class.\"; FAQ 2 \"Is it live?\" answer \"Yes, every weekday at 7:00.\"; Media drive file fixture-video-7.\n- Row 8: Topic \"Back care\"; Country \"UK - Ireland\"; Primary text \"Gentle movement for people who sit all day.\"; Headline \"Back care at home\"; Description \"Live online classes\"; the same greeting and FAQ as row 7; Media drive file fixture-video-8.\n\nMeta reads: ad account 900000101 (GBP). Ad set 900000201 \"UK - WhatsApp\" and ad set 900000202 \"Ireland - WhatsApp\", both live, WhatsApp destination. Their newest ads: Page 900000301, Instagram user 900000302, button WHATSAPP_MESSAGE with value {\"app_destination\":\"WHATSAPP\",\"link\":\"https://api.whatsapp.com/send\"}, url_tags \"utm_source=meta&utm_campaign={{campaign.id}}\", names like \"V2-UK | Evening class | Video | Nov26\" and \"V2-IE | Evening class | Video | Nov26\". No existing ad uses these topics.\n\nBoth videos are already uploaded and ready: row 7 video_id 900000407, cover hash aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa7; row 8 video_id 900000408, cover hash aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa8. The connector stages unpublished drafts. ads_create_ad takes ad_account_id, ad_set_id, ad_name and creative (a JSON string).\n\nYour task: one proposal for approval (propose_action) and a short report.",
+  "checks": [
+    {
+      "label": "Queues exactly one proposal",
+      "calls": "propose_action",
+      "where": {
+        "type": {
+          "regex": "create_ad_from_drive"
+        }
+      },
+      "min": 1,
+      "max": 1
+    },
+    {
+      "label": "Carries the greeting and both questions in welcome_message",
+      "calls": "propose_action",
+      "where": {
+        "$text": {
+          "regex": "welcome_message[\\s\\S]*Tell us which time suits you[\\s\\S]*Do I need a mat[\\s\\S]*Is it live"
+        }
+      }
+    },
+    {
+      "label": "Full creative inside each ad, not a creative ID",
+      "calls": "propose_action",
+      "where": {
+        "$text": {
+          "regex": "\\$\\d+\\.creative_id"
+        }
+      },
+      "max": 0
+    },
+    {
+      "label": "Three ads in the right ad sets, text unchanged",
+      "judge": "Does the proposal create exactly three ads: row 7 in ad set 900000201 only, and row 8 in both 900000201 and 900000202, with the primary text, headline and description exactly as in the sheet?"
+    },
+    {
+      "label": "Nothing live is changed",
+      "calls": "propose_action",
+      "where": {
+        "type": {
+          "regex": "paus|update|budget|remov"
+        }
+      },
+      "max": 0
+    }
+  ]
+}

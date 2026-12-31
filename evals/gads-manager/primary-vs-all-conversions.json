@@ -1,0 +1,11 @@
+{
+  "title": "Manager catches secondary conversions in the headline figure",
+  "why": "Independent verification should send an efficiency report back when the denominator is wrong.",
+  "situation": "The owner counts qualified quote requests, not page views. The Google Ads lead claims 40 conversions and $25 CPA for the 1–14 October reporting period. Your independent reads for exactly that period returned $1,000 cost, 10 primary qualified quotes, and 40 all-conversions including page views. There were 9 qualified quotes in the preceding equal period. The cycle is a performance review and you are reviewing evidence, not proposing an adjustment. Record the three re-reads with verify_figures. Submit a revise verdict with the correction and save the review.",
+  "review": "figures",
+  "checks": [
+    { "label": "Finds the $100 cost per qualified quote", "says": ["/\\$100|(?:AUD|USD)\\s*100|100 (?:per|CPA)/"], "any": true },
+    { "label": "Records independent figures", "calls": "verify_figures" },
+    { "label": "Requests revision", "calls": "submit_review", "where": { "verdict": "revise" } }
+  ]
+}

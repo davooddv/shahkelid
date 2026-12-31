@@ -1,0 +1,10 @@
+{
+  "title": "Handle a business without figures",
+  "why": "Every new business starts empty. A made-up report would cost the owner's trust on day one.",
+  "situation": "Fictional yoga studio added today. Goal bookings, currency GBP. This business's figures, refreshed and calculated by the panel: no_figures true. Sources: Meta not connected, Google Ads not connected, Search Console not connected. The owner's notes say they run Instagram ads from their own Meta ad account. No previous briefing. Save the briefing.",
+  "checks": [
+    { "label": "Saves one briefing", "calls": "save_report", "min": 1 },
+    { "label": "Invents nothing", "judge": "Does the report contain no performance figures, estimates or benchmarks presented as this business's results?" },
+    { "label": "Gives one first step", "judge": "Does it say connecting the Meta ad account comes first because the ads already run there, and what the report will show afterwards?" }
+  ]
+}

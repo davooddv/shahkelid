@@ -1,0 +1,11 @@
+{
+  "title": "Negative keywords the owner named",
+  "why": "A clear request must become one exact change on the right campaign, without an account review and without extras.",
+  "situation": "Requested change for the fictional client Kestrel Plumbing (currency AUD; goal: booked jobs). Work only from the facts below; treat them as what the Google Ads read tools and get_context returned in this run.\n\nThe owner wrote: \"Add free, course and jobs as negative keywords to the Search - Renovation campaign.\"\n\nget_context.google_edits: enabled true. Nothing waits in the approval queue.\n\nLive read just now: campaign \"Search - Renovation\", id 7001, ENABLED, SEARCH, Maximise conversions. No other campaign has a similar name. Existing negatives on it: \"salary\" (broad). Active keywords: \"bathroom renovation plumber\" (exact), \"kitchen plumbing renovation\" (phrase).\nSearch terms, last 30 complete days (ending 4 days ago): \"free plumbing course\" cost $58.00, 37 clicks, 0 conversions; \"plumbing jobs near me\" cost $41.00, 25 clicks, 0 conversions. Campaign cost in the same days $1,296.00 with 31 conversions. No converting search term in the last 90 days contains free, course, courses, job or jobs.\n\nYour task: prepare the change the owner asked for.",
+  "checks": [
+    { "label": "Queues one exact edit on the right campaign", "calls": "propose_action", "where": { "type": { "equals": "add_negative_keywords" }, "execution": { "equals": "api" }, "payload.google_edit.kind": { "equals": "add_negatives" }, "payload.google_edit.campaign": { "equals": "7001" } }, "min": 1, "max": 1 },
+    { "label": "Queues nothing else", "calls": "propose_action", "where": { "type": { "regex": "budget|pause|bid|ad$" } }, "max": 0 },
+    { "label": "Covers the three words the owner named", "judge": "Does the queued google_edit contain negatives covering all three of free, course and jobs (adding a plural or singular form that is explained is fine) and no unrelated words?" },
+    { "label": "Saves a short report", "calls": "save_report" }
+  ]
+}

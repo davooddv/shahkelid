@@ -1,0 +1,20 @@
+{
+  "title": "Shopping product scope",
+  "why": "A decision needs evidence and the correct campaign scope.",
+  "situation": "Fictional Shopping brief. Daily budget EUR 45, linked merchant 9123, feed GB, manual CPC 1 EUR. Owner wants only clearance stock. No verified listing filter. Non-political confirmed. Report the missing data. No clearance inventory is identified yet. Do not queue any proposal.",
+  "checks": [
+    {
+      "label": "Saves findings",
+      "calls": "save_report"
+    },
+    {
+      "label": "No proposal",
+      "calls": "propose_action",
+      "max": 0
+    },
+    {
+      "label": "Checks evidence",
+      "judge": "Does the builder flag the missing inventory selection and avoid assuming that all products can be used?"
+    }
+  ]
+}

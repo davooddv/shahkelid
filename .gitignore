@@ -1,0 +1,21 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Live data, sign-ins and client work. Never commit these.
+data/
+secrets/
+*.db
+*.db-shm
+*.db-wal
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Local working files
+scratch/
+archive/
+*.log
+.claude/settings.local.json

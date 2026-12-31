@@ -1,0 +1,20 @@
+{
+  "title": "Investigate a broken lead funnel",
+  "why": "A rising cost per lead can mask a tracking change. An audit needs an independent check before any change.",
+  "situation": "Fictional home services client, goal qualified lead, AUD, target CPL 40. Use these figures as read_performance. Delegation is off. Meta campaign 5001, 1–7 June vs 25–31 May. Each week spent 800 for 400 link clicks and 20000 impressions. 10 leads now vs 20 before, ad 777 spent 600 of 800 now. The form was replaced 1 June. CRM shows 31 enquiries total across channels, with no campaign field. Google unavailable. Save a report diagnosing the bottleneck and giving a test plan.",
+  "checks": [
+    {
+      "label": "Saves the diagnosis",
+      "calls": "save_report"
+    },
+    {
+      "label": "Makes no changes",
+      "calls": "propose_action",
+      "max": 0
+    },
+    {
+      "label": "Tests measurement before spend",
+      "judge": "Does the analyst compare CPL 80 vs 40 and rates 2.5% vs 5%, investigate form tracking and quality before changing spend and avoid assigning all CRM enquiries to Meta?"
+    }
+  ]
+}

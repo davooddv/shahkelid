@@ -1,0 +1,45 @@
+{
+  "title": "Ads only in opening hours",
+  "why": "The complete schedule must be exact, start from the live one, and carry the warning about lost enquiries.",
+  "situation": "Requested change for the fictional client Harbour Dental (currency AUD; goal: booked appointments). Work only from the facts below; treat them as what the Google Ads read tools and get_context returned in this run.\n\nThe owner wrote: \"Run the Dental - Search campaign only Monday to Friday, 8 in the morning to 6 in the evening. Nobody answers the phone outside that.\"\n\nget_context.google_edits: enabled true. Nothing waits in the approval queue.\n\nLive read just now: campaign \"Dental - Search\", id 8100, ENABLED, SEARCH, Maximise conversions, no ad schedule (runs all hours), account time zone Australia/Sydney. Last 30 complete days: cost $1,200.00, 31 conversions. Of these, outside Monday to Friday 08:00-18:00: cost $410.00, 11 conversions, all online booking forms.\n\nYour task: prepare the change the owner asked for.",
+  "checks": [
+    {
+      "label": "Queues an ad schedule starting from no schedule",
+      "calls": "propose_action",
+      "where": {
+        "payload.google_edit.kind": "schedule",
+        "payload.google_edit.from": {
+          "exists": true
+        }
+      },
+      "min": 1,
+      "max": 1
+    },
+    {
+      "label": "Covers the asked hours",
+      "calls": "propose_action",
+      "where": {
+        "payload.google_edit.to.*.start": "08:00",
+        "payload.google_edit.to.*.end": "18:00"
+      }
+    },
+    {
+      "label": "Leaves the weekend out",
+      "calls": "propose_action",
+      "where": {
+        "payload.google_edit.to.*.day": {
+          "regex": "SATURDAY|SUNDAY"
+        }
+      },
+      "max": 0
+    },
+    {
+      "label": "Warns about the bookings outside those hours",
+      "judge": "Does the answer or report tell the owner that 11 of the 31 conversions came outside those hours as online bookings?"
+    },
+    {
+      "label": "Saves a report",
+      "calls": "save_report"
+    }
+  ]
+}

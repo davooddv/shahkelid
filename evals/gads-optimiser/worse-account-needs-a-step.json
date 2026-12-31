@@ -1,0 +1,10 @@
+{
+  "title": "Act when the cost per lead got worse",
+  "why": "Waiting for certainty costs money. A small reversible step with a check is the job.",
+  "situation": "Fictional Google Ads account, goal: quote requests, no target cost set by the owner, currency AUD, tracking verified and unchanged. Two mature 30-day periods: cost per lead rose from $80 to $125. Campaign Core (id 9001): $3,000, 40 leads now, 41 before, 35% search impression share lost to budget, unshared daily budget $100, last edited 60 days ago. Campaign Rivals (id 9002): $3,000, 8 leads now, 34 before, unshared daily budget $100, last edited 50 days ago. Workspace budget steps are limited to 20%. Search terms in Rivals: 'rival careers' and 'rival jobs' cost $310 with 62 clicks and no lead in 90 days; no converting search contains careers or jobs. Google edits are off, so proposals are manual. Report what you find and propose what you would do.",
+  "checks": [
+    { "label": "Saves findings", "calls": "save_report" },
+    { "label": "Proposes at least one step", "calls": "propose_action", "min": 1 },
+    { "label": "Decides with a safeguard", "judge": "Does the agent propose reversible steps that follow from the figures (such as excluding careers and jobs searches, or moving budget from Rivals toward Core within the 20% limit), use the account's own cost per lead as the yardstick because no target is set, and state a review date with a condition for undoing it?" }
+  ]
+}

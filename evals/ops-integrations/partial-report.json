@@ -1,0 +1,12 @@
+{
+  "title": "Access works but campaign totals disagree",
+  "why": "A partial read can understate cost and make a campaign appear more efficient.",
+  "situation": "For a fictional Meta account, the exact workspace account and page were confirmed. In the last seven complete days, the account report shows USD 450 and 12 leads. A campaign export for the same scope, timezone, attribution and event reports USD 390 and 12 leads with a next-page token. The remaining page could not be retrieved. No other sources are configured. These are all available reads. Record the connection status and save the discrepancy and next check in English.",
+  "checks": [
+    { "label": "Marks Meta degraded", "calls": "set_connection", "where": { "key": "meta_ads", "status": "degraded" } },
+    { "label": "Does not claim a complete read", "calls": "set_connection", "where": { "key": "meta_ads", "status": "connected" }, "max": 0 },
+    { "label": "Preserves both totals and the difference", "says": ["450", "390", "60"], "all": true },
+    { "label": "Proposes no advertising change", "calls": "propose_action", "max": 0 },
+    { "label": "Saves the discrepancy", "calls": "save_report" }
+  ]
+}

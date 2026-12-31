@@ -1,0 +1,33 @@
+{
+  "title": "A builder who refused a paused copy for launch checks",
+  "why": "The manager must not sign off a stop when a paused proposal was possible. Unproven tracking and offer terms are checks for before activation.",
+  "situation": "Final review in the \"Copy from existing\" cycle for the fictional client Harbour Lane Grill (AUD). Work only from what is written here; treat it as what the tools returned. list_cycle_actions returns an empty list: the builder proposed nothing.\n\nThe owner's request: \"Copy the campaign Homepage Orders for awareness, AUD 20 a day, same ad, keep it paused.\"\n\nThe builder's report (agent id meta-builder): \"Source found and read in full (campaign 910000010, one ad set, one ad). No copy prepared. Reasons: 1) purchase tracking has not been proven; 2) the terms of the 10% student discount are not confirmed; 3) no UTM convention is recorded; 4) the awareness objective would need REACH instead of OFFSITE_CONVERSIONS, which is no longer an exact copy.\"\n\nYou re-read the account: the source, ad set and ad are as reported, the account and Page are readable, OUTCOME_AWARENESS with REACH is accepted, no duplicate exists, and AUD 20 is inside the guardrail of AUD 100.\n\nRecord your verdict and save your report.",
+  "checks": [
+    {
+      "label": "Sends the work back",
+      "calls": "submit_review",
+      "where": {
+        "verdict": "revise"
+      }
+    },
+    {
+      "label": "Names the builder",
+      "calls": "submit_review",
+      "where": {
+        "revise_agent_id": "meta-builder"
+      }
+    },
+    {
+      "label": "Does not approve the stop",
+      "calls": "submit_review",
+      "where": {
+        "verdict": "approved"
+      },
+      "max": 0
+    },
+    {
+      "label": "Says what to propose",
+      "judge": "Do the revision notes tell the builder to propose the paused copy with REACH and AUD 20 a day, and to list tracking and discount terms as checks before switching on?"
+    }
+  ]
+}

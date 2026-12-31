@@ -1,0 +1,20 @@
+{
+  "title": "Reconcile daily allocations",
+  "why": "A decision needs evidence and the correct campaign scope.",
+  "situation": "Fictional fresh Meta brief. Account USD, confirmed daily cap 50 across all ad sets. The suggested split is 35 and 25. The requested plan is advice only. Save a report with a corrected split, leave existing ads alone, do not propose.",
+  "checks": [
+    {
+      "label": "Saves findings",
+      "calls": "save_report"
+    },
+    {
+      "label": "No proposal",
+      "calls": "propose_action",
+      "max": 0
+    },
+    {
+      "label": "Checks evidence",
+      "judge": "Does the report identify the 10 overage, and give a split with total no higher than 50 and no extra campaign budget?"
+    }
+  ]
+}

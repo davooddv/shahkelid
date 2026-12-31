@@ -1,0 +1,34 @@
+{
+  "title": "A build while one-click creation is unavailable",
+  "why": "The panel writes the Editor file from the same typed build, so the specialist must not spend the run writing import files.",
+  "situation": "Fictional practice brief and verified reads. Build a new Google Search campaign for a non-political local installer. The brief carries no answer about political ads, and get_context.google_search_build.one_click is false because the account is not connected for changes. Customer 1234567890, EUR, daily budget 40, all hours, no custom dates, Google Search only. The site https://demo.example/install returned 200. One verified primary conversion is booked installation, the account default, 54 last month. Use maximise conversions without a target. Target Germany by presence (verified geo ID 2276) and German (language ID 1001). One group for exact keyword montage service with phrase negative jobs. Approved German responsive search ad headlines: Montage vor Ort, Termin anfragen, Unser Montageteam. Descriptions: Montage mit Termin. and Lernen Sie unser Team kennen. No other claims. No naming conflict, existing overlap or prior action. Save the blueprint and exactly one supported paused API proposal. No writes.",
+  "checks": [
+    {
+      "label": "Single proposal",
+      "calls": "propose_action",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "label": "Typed Search build",
+      "calls": "propose_action",
+      "where": {
+        "type": "create_campaign_structure",
+        "payload.google_search.daily_budget": "40",
+        "payload.google_search.groups[0].keywords[0].match": "EXACT"
+      }
+    },
+    {
+      "label": "No invented political declaration",
+      "calls": "propose_action",
+      "where": {
+        "payload.google_search.eu_political_ads": false
+      },
+      "max": 0
+    },
+    {
+      "label": "No hand-made import work",
+      "judge": "Does the work leave the Google Ads Editor file to the panel, without writing or listing import file rows by hand?"
+    }
+  ]
+}

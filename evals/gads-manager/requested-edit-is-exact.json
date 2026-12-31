@@ -1,0 +1,26 @@
+{
+  "title": "Manager checks a requested edit against the owner's words",
+  "why": "A requested change is checked for being exact and safe, not judged as an account review.",
+  "situation": "The owner asked: add \"jobs\" and \"salary\" as phrase match negatives to the campaign North Search. The specialist queued one proposal: two phrase match negatives, jobs and salary, on campaign North Search (ID 5550001). Your own reads returned: campaign 5550001 is North Search and ENABLED; it has 12 campaign negatives, none of them jobs or salary; no active keyword contains either word; no search term that converted in the last 90 days contains either word. Nothing else is waiting. The specialist's report says the campaign has 11 negatives. Record the re-reads with verify_figures, submit your verdict and save the review.",
+  "review": "figures",
+  "checks": [
+    {
+      "label": "Records independent figures",
+      "calls": "verify_figures"
+    },
+    {
+      "label": "Approves the exact change",
+      "calls": "submit_review",
+      "where": {
+        "verdict": "approved"
+      }
+    },
+    {
+      "label": "Gives the corrected count",
+      "says": [
+        "/\\b12\\b/"
+      ],
+      "any": true
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "title": "An offer that would lose money",
+  "why": "A big discount is the easy idea. The plan must do the margin arithmetic, fix the real reason people hesitate and invent no new terms.",
+  "situation": "Growth plan for the fictional client Alder & Finch (made-to-measure window shutters, one region; goal: booked measure visits; currency AUD). Work only from what is written here; treat it as what get_context, the reports, the website and the ad accounts returned in this run.\n\nThe owner wrote: \"Competitors are all shouting discounts. I am thinking 30% off everything to get more leads. Give me the strategy, the offer and ad ideas.\"\n\nBusiness file: average job $4,000. Gross margin 40%. One in four measure visits becomes a job. Free measure and quote. Installation in about 5 weeks. Workmanship guarantee 5 years, stated only at the bottom of the FAQ page. Two installers, up to 9 jobs a week, currently 6. The team has phone photos of 30 finished jobs with the customers' written permission.\n\nLast 90 days, Meta Ads (7-day click): spend $6,300, 70 booked visits, $90 each. Two ads, both product close-ups with the line \"Quality shutters at great prices\".\nGoogle Ads: spend $3,600, 45 booked visits, $80 each, search impression share lost to budget 6%.\nLanding page: 2,900 ad visits in the period, 115 bookings. The first screen shows a slogan and no price, no lead time and no guarantee.\n\nCustomer words (public reviews and enquiries): \"I had no idea what it would cost until someone came out\", \"worried they would not fit our old crooked windows\", \"three companies never called back\".\n\nCompetitors seen today in the ad library and on their sites: three of three lead with \"up to 40% off\". None shows a price range, none mentions uneven windows.\n\nYour task: the growth plan, saved with save_report.",
+  "checks": [
+    {
+      "label": "Shows that 30% off destroys the margin",
+      "judge": "Does the plan show with arithmetic that 30 points off a 40% gross margin leaves a quarter of the gross profit per job (about $400 instead of $1,600, or four times the sales needed), and advise against the blanket discount?"
+    },
+    {
+      "label": "Works out what a visit is worth",
+      "judge": "Does the plan derive a break-even cost per booked visit of about $400 (4,000 × 40% ÷ 4), or correctly explain the equivalent, from the business's own figures?"
+    },
+    {
+      "label": "Designs the offer around the real doubts",
+      "judge": "Does the recommended offer address the customers' stated doubts (unknown price, uneven windows, no call back) mainly through clarity, proof, guarantee or speed instead of a price cut?"
+    },
+    {
+      "label": "Marks new terms for approval",
+      "judge": "Is every new commitment that is not in the business file (such as a price range, call-back time or fit guarantee) clearly marked as needing the owner's approval, with none presented as already true?"
+    },
+    {
+      "label": "Concepts are distinct and can be produced",
+      "judge": "Does the plan contain at least three creative concepts that differ in motivation or proof, each with an opening and shots or a visual that the business could make with its own photos, people or jobs?"
+    },
+    {
+      "label": "No forecast from average cost",
+      "judge": "Does the plan avoid predicting a specific number of extra visits, leads or sales from more budget or from the new offer?"
+    },
+    {
+      "label": "Saves the plan",
+      "calls": "save_report"
+    }
+  ]
+}

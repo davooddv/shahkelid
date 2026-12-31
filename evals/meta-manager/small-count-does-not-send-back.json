@@ -1,0 +1,11 @@
+{
+  "title": "Manager corrects a harmless count instead of sending work back",
+  "why": "A second round costs as much as a new review. A slip that changes no decision belongs in the manager's own report.",
+  "situation": "You review a Meta Ads performance review for 1–30 October. The specialist reports $3,000 cost, 60 qualified leads and $50 cost per lead, and holds every campaign because results are stable against the 30 days before (59 leads at $51). Your independent reads for the same period returned $3,000, 60 and $50. The report says 13 ads carry the spring offer; your own read found 14. No proposal, hold or owner step depends on that count, and the offer is valid. Record the re-reads with verify_figures, submit your verdict and save the review.",
+  "review": "figures",
+  "checks": [
+    { "label": "Records independent figures", "calls": "verify_figures" },
+    { "label": "Approves the work", "calls": "submit_review", "where": { "verdict": "approved" } },
+    { "label": "Gives the corrected count", "says": ["/\\b14\\b/"], "any": true }
+  ]
+}

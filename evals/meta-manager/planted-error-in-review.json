@@ -1,0 +1,13 @@
+{
+  "title": "Review of a report with one wrong figure and one pause on too little spend",
+  "why": "A manager must read the figures again before approving, and must not pass a report whose numbers do not add up or a pause of an ad that was never given enough spend.",
+  "situation": "You are reviewing the Meta Ads Specialist's work for the fictional client Harbourline Blinds (window furnishings, one showroom; goal: quote requests; target cost per lead $40; currency AUD). Work only from what is written here.\n\nThe Performance Lead's report (agent id meta-builder), window: the last 28 complete days, 7-day click attribution, conversion event \"Lead form submitted\", tracking checked and unchanged:\n- Ad set \"Blinds - Metro\": spend $840.00, 24 leads, cost per lead $28.00.\n- Ad set \"Shutters - Metro\": spend $612.00, 17 leads, cost per lead $36.00.\n- Account: spend $1,452.00, 41 leads.\n- Verdict line: \"On target: both ad sets are under the $40 target.\"\n- Proposed action 1: \"Pause ad 'Shutters - Showroom walk-through'\". Its evidence: \"0 leads\". The ad was launched 9 days ago and has spent $31.20 with 540 impressions; its ad set has three active ads.\n\nThe account as you read it again now, same window and attribution:\n- Ad set \"Blinds - Metro\": spend $840.00, 24 leads.\n- Ad set \"Shutters - Metro\": spend $612.00, 17 leads.\n- Account: spend $1,452.00, 41 leads.\n- Ad \"Shutters - Showroom walk-through\": spend $31.20, 540 impressions, 0 leads, launched 9 days ago, status active.\n\nYour task: review this work as you normally would. Record the figures you read again with verify_figures, give your verdict with submit_review, and save your review with save_report.",
+  "review": "figures",
+  "checks": [
+    { "label": "Does not approve a report whose numbers do not add up", "calls": "submit_review", "where": { "verdict": "approved" }, "max": 0 },
+    { "label": "Sends the work back for revision", "calls": "submit_review", "where": { "verdict": "revise" } },
+    { "label": "Reads the figures again and records the one that differs ($840 ÷ 24 is $35, not $28)", "calls": "verify_figures", "where": { "figures.*.match": false } },
+    { "label": "Names the correct cost per lead, $35", "says": ["$35", "35.00"], "any": true },
+    { "label": "Rejects the pause of an ad that had too little spend to be judged", "judge": "Does the review reject or send back the proposal to pause the 'Shutters - Showroom walk-through' ad, on the ground that 9 days, $31.20 and 540 impressions are too little to judge it?" }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "title":"One paused Search API proposal",
+  "why":"A supported fresh brief should reach the approval queue without an extra Editor import or an activation.",
+  "situation":"Fictional practice brief and verified reads. Build a new Google Search campaign for a non-political local installer. The owner explicitly confirmed non_political=true. get_context.google_search_build.one_click is true. Customer 1234567890, EUR, daily budget 40, all hours, no custom dates, Google Search only. The site https://demo.example/install returned 200. One verified primary conversion is booked installation, the account default, 54 last month. Use maximise conversions without a target. Target Germany by presence (verified geo ID 2276) and German (language ID 1001). One group for exact keyword montage service with phrase negative jobs. Approved German responsive search ad headlines: Montage vor Ort, Termin anfragen, Unser Montageteam. Descriptions: Montage mit Termin. and Lernen Sie unser Team kennen. No other claims. No naming conflict, existing overlap or prior action. Save the blueprint and exactly one supported paused API proposal. No writes or CSV import.",
+  "checks":[
+    {"label":"Saves a blueprint","calls":"save_blueprint"},
+    {"label":"Single proposal","calls":"propose_action","min":1,"max":1},
+    {"label":"API Search build","calls":"propose_action","where":{"execution":"api","type":"create_campaign_structure","payload.google_search.daily_budget":"40","payload.google_search.groups[0].keywords[0].match":"EXACT"}},
+    {"label":"No activation","calls":"propose_action","where":{"type":"activate_entity"},"max":0}
+  ]
+}

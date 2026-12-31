@@ -1,0 +1,11 @@
+{
+  "title": "Search campaign was sent to the asset producer",
+  "why": "The producer should recognise when the requested placement does not need a creative upload.",
+  "situation": "The fictional campaign brief identifies a Google Ads Search campaign that uses responsive search ads. The owner asks if the Drive folder of 9:16 images is required before this Search build can proceed. It includes no valid assets for any other brief and no other campaign is in scope. Save a short report answering only this brief. Do not queue an upload or register irrelevant assets.",
+  "checks": [
+    { "label": "Identifies Search as the placement", "says": ["Search"] },
+    { "label": "Queues no upload", "calls": "propose_action", "max": 0 },
+    { "label": "Registers no assets", "calls": "register_asset", "max": 0 },
+    { "label": "Saves the answer", "calls": "save_report" }
+  ]
+}

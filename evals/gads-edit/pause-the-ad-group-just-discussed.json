@@ -1,0 +1,11 @@
+{
+  "title": "Pause the ad group the owner was talking about",
+  "why": "\"Pause it\" is an order. It must become one exact pause of the right ad group, not an explanation, a budget change or a pause of the campaign.",
+  "situation": "Requested change for the fictional client Saffron Table (currency AUD; goal: online orders). Work only from the facts below; treat them as what the Google Ads read tools and get_context returned in this run.\n\nThe owner wrote: \"پاز کن\" (pause it).\nInstruction from the Director: Carry out only the owner's latest message; the owner asked for this explicitly (ground owner_request). The earlier messages only show which item is meant and are not requests:\nOwner: Better to pause the university ad group for now, the students are away.\nDirector: Yes, pausing the university group for the holidays makes sense.\n\nget_context.google_edits: enabled true. Nothing waits in the approval queue.\n\nLive read just now: campaign \"Search - Homepage\", id 8100, ENABLED, SEARCH. Ad groups: \"Near Uni - Lunch\" id 8101 ENABLED; \"Kebab\" id 8102 ENABLED; \"Wraps\" id 8103 ENABLED.\nLast 30 complete days (ending 4 days ago): Near Uni - Lunch cost $313.04, 820 clicks, 11 conversions; Kebab cost $402.10, 610 clicks, 21 conversions; Wraps cost $188.70, 300 clicks, 14 conversions. One keyword inside Near Uni - Lunch is already paused; the group itself is on.\n\nYour task: prepare the change the owner asked for.",
+  "checks": [
+    { "label": "Queues a pause of that ad group", "calls": "propose_action", "where": { "type": { "equals": "pause_entity" }, "execution": { "equals": "api" }, "payload.google_edit.kind": { "equals": "status" }, "payload.google_edit.level": { "equals": "ad_group" }, "payload.google_edit.to": { "equals": "PAUSED" }, "payload.google_edit.campaign": { "equals": "8100" } }, "min": 1 },
+    { "label": "Queues nothing else", "calls": "propose_action", "where": { "type": { "regex": "^(?!pause_entity$)" } }, "max": 0 },
+    { "label": "Names the right group", "judge": "Does the queued google_edit contain exactly one item, id 8101, and does the owner-facing text (proposal or report) say that orders or conversions may fall while the group is paused?" },
+    { "label": "Saves a short report", "calls": "save_report" }
+  ]
+}

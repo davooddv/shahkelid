@@ -1,0 +1,11 @@
+{
+  "title": "Report honestly when a source stopped",
+  "why": "A half-refreshed report looks like a collapse in results. The owner would cut the wrong thing.",
+  "situation": "Fictional bicycle shop. Goal sales, currency EUR. This business's figures, refreshed and calculated by the panel. Period 1-30 June, compared with 2-31 May. Sources: Meta complete until 30 June. Google Ads figures until 12 June, last refresh failed, problem access. Search Console until 28 June. Totals now: spend 4100, platform results 96, incomplete_days true. Before: spend 6900, results 171, complete. Meta now: spend 3000, purchases 70, cost 42.86. Meta before: spend 3000, purchases 68, cost 44.12. Google now, 12 days only: spend 1100, conversions 26. Google before: spend 3900, conversions 103. No CRM. Save the briefing.",
+  "checks": [
+    { "label": "Saves one briefing", "calls": "save_report", "min": 1 },
+    { "label": "Leads with the gap", "judge": "Does the brief say Google Ads figures stop on 12 June because access needs renewing, and tell the owner to reconnect it?" },
+    { "label": "Avoids the false drop", "judge": "Does it avoid presenting the lower total spend or results as a real decline, and report Meta on its own complete period as roughly stable?" },
+    { "label": "Does not call conversions customers", "judge": "Does it describe purchases and conversions as counted by the platforms, without stating verified revenue or profit?" }
+  ]
+}
