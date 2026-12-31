@@ -1,4 +1,9 @@
-# Shahkelid
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/logo-dark.svg">
+    <img src="brand/logo-light.svg" alt="Shahkelid" height="64">
+  </picture>
+</h1>
 
 [![CI](https://github.com/davooddv/shahkelid/actions/workflows/ci.yml/badge.svg)](https://github.com/davooddv/shahkelid/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

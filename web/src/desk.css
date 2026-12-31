@@ -48,7 +48,7 @@
 .dk-panel-change del { color: var(--ink-3); }
 .dk-panel-change .small { display: block; margin-top: 7px; }
 /* the Account Director, waiting for the request: the one thing on this page that moves by itself */
-.dk-hello { width: 76px; height: 76px; border-radius: 24px; background: var(--mark); display: grid; place-items: center; margin-bottom: 20px; --dept: var(--d-exec); transform: rotate(-4deg); }
+.dk-hello { width: 76px; height: 76px; border-radius: 24px; background: var(--brand); display: grid; place-items: center; margin-bottom: 20px; --dept: var(--d-exec); transform: rotate(-4deg); }
 .dk-hello .bot-fig { width: 52px; height: 59px; animation: dk-nod 5s ease-in-out infinite; transform-origin: 50% 90%; }
 .dk-hello .bot-fig .shadow { opacity: 0.12; }
 .dk-hello .bot-fig .lamp { fill: var(--s-working); }

@@ -18,6 +18,7 @@
   --line: rgba(23, 27, 46, 0.11); --line-2: rgba(23, 27, 46, 0.22); --grid: #e3e7ef;
   --line-strong: var(--line-2); --surface: var(--raised);
   --accent: #4f37dc; --accent-ink: #452dc9; --accent-wash: rgba(79, 55, 220, 0.09);
+  --brand: #2563ff; --brand-on: #ffffff;
   --mark: #ffd43b; --mark-ink: #171b2e;
   --good: #0e7534; --good-solid: #17a34a; --good-wash: rgba(23, 163, 74, 0.13); --approve: #12853d;
   --warn: #7a5200; --warn-wash: rgba(255, 212, 59, 0.3);
@@ -235,13 +236,13 @@ section.brief { display: flex; flex-direction: column; gap: 0; max-width: none; 
 h1 { font-weight: 700; letter-spacing: -0.03em; }
 .page-head .sub { font-size: 15px; line-height: 1.55; color: var(--ink-2); max-width: 70ch; }
 .eyebrow { color: var(--ink-3); font-weight: 500; }
-::selection { background: color-mix(in srgb, var(--mark) 65%, transparent); color: var(--mark-ink); }
+::selection { background: color-mix(in srgb, var(--brand) 26%, transparent); }
 
 /* ── side rail: the Director first, then this business, then the agency behind it */
 .side { background: var(--side-bg); border-inline-end: 1px solid var(--side-line); color: var(--side-ink-2); gap: 2px; }
 .side-workspace, .side-primary { display: contents; }
 .brand { padding: 2px 6px 14px; }
-.brand-mark { width: 28px; height: 28px; border-radius: 9px; background: var(--mark); color: var(--mark-ink); font-size: 15px; font-weight: 750; }
+.brand-mark { display: block; width: 30px; height: 30px; border-radius: 0; background: none; }
 .brand-name { color: var(--side-ink); font-size: 17px; }
 button.ws { background: var(--bg); border-color: var(--side-line); color: var(--side-ink); border-radius: var(--r); transition: background 0.15s, border-color 0.15s; }
 button.ws:hover { background: var(--side-hover); border-color: var(--line-2); }
@@ -259,7 +260,7 @@ button.ws .site, button.ws > svg { color: var(--side-ink-3); }
 .nav-job:hover { background: var(--side-hover); }
 .nav-job.on { background: var(--btn); border-color: var(--btn); color: var(--btn-ink); }
 .nav-job.on .tx > span { color: inherit; opacity: 0.8; }
-.nav-job.on .ic { background: var(--mark); color: var(--mark-ink); }
+.nav-job.on .ic { background: var(--brand); color: var(--brand-on); }
 
 .nav-label { color: var(--side-ink-3); font-size: 12px; font-weight: 550; padding: 13px 10px 5px; }
 .nav-item { color: var(--side-ink-2); padding: 7px 10px; font-size: 14px; border-radius: var(--r-sm); transition: background 0.15s, color 0.15s; }

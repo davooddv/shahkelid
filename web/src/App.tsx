@@ -153,7 +153,7 @@ export default function App() {
   return <AppCtx.Provider value={{ boot, ws, setWs, reloadBoot, toast, go, route }}><BusinessList.Provider value={businesses}>
     <div className="shell" dir={fa ? 'rtl' : 'ltr'}>
       <nav className="side" aria-label={tr('Main', 'ناوبری اصلی')}>
-        <div className="side-workspace"><div className="brand"><div className="brand-mark">S</div><div className="brand-name">Shahkelid</div></div><WorkspaceMenu /></div>
+        <div className="side-workspace"><div className="brand"><img className="brand-mark" src="/favicon.svg" alt="" /><div className="brand-name">Shahkelid</div></div><WorkspaceMenu /></div>
         <div className="side-primary">
           <div className="nav-jobs">
             <a className={`nav-job job-desk ${page === 'desk' ? 'on' : ''}`} href="#/desk" aria-current={page === 'desk' ? 'page' : undefined}>
