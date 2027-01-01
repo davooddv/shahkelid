@@ -51,7 +51,7 @@ export function writeLocks(wsId: string, cwd: string) {
       : !settings.write ? settings.legacy.exact && !settings.writeConfigured
         ? 'Legacy project rules block Meta writes. Enable approved writes in Meta Ads → Connection.'
         : 'Approved writes are off in Meta Ads → Connection.'
-      : !enabled || operator?.can_read === 0 || operator?.can_write === 0 ? 'Enable the Execution Operator and its Meta read and write permissions in Team and schedules.'
+      : !enabled || operator?.can_read === 0 || operator?.can_write === 0 ? 'Enable the Execution Operator and its Meta read and write permissions in Team and activity.'
         : null;
   const google=googleAccess(workspace(wsId)??{id:wsId});
   return { meta: !!metaReason, google_ads: !!google.reason, metaReason, detail: [

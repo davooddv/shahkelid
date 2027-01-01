@@ -375,6 +375,7 @@ function BusinessChat() {
             <time dateTime={m.ts}>{fmt.time(m.ts)}</time><span>{m.text}</span></div>
             : m.role === 'system' ? <div key={m.id}><Slip summary={m.text} work={workOf(m.meta?.pipeline_run_id)} onReport={setReport} fa={fa} />
               {tid && m === lastMeta && <DeskMessageSetup message={m} workspaceId={ws.id} threadId={tid} active showMeta fa={fa || /[آ-ی]/.test(m.text)} />}</div>
+            : m.role === 'user' && m.meta?.automation ? <div key={m.id} className="dk-progress-note" dir="auto"><time dateTime={m.ts}>{fmt.dateTime(m.ts)}</time><span>{m.meta.automation.trigger === 'manual' ? (fa ? 'اجرا با درخواست تو: ' : 'Run on request: ') : (fa ? 'اجرای خودکار: ' : 'Automatic run: ')}{m.text}</span></div>
             : m.role === 'user' ? <div key={m.id} className="dk-me" dir="auto">{m.text}</div>
             : m.role === 'error' ? <div key={m.id} className="dk-err">{m.text}</div>
             : <div key={m.id} className="dk-them" dir="auto">{m.text && <Markdown text={m.text} />}

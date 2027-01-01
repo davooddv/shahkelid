@@ -1,7 +1,10 @@
 import { z } from 'zod';
 import { publicPageUrl } from './local-browser.ts';
 
-export const asksForWeb = (text: string) => !/\b(?:do not|don't|never)\s+(?:browse|search|research)|(?:جست.?جو|سرچ|ریسرچ|تحقیق)\s+نکن/i.test(text)
+const FORBIDS = /\b(?:do not|don't|never|without)\s+(?:browse|brows|search|research)|(?:جست.?جو|سرچ|ریسرچ|تحقیق)\s+نکن|بدون\s+(?:جست.?جو|سرچ)/i;
+/** The owner leaves it to the Director: a public fact may be looked up unless the owner said no. Asking for research is asksForWeb. */
+export const mayUseWeb = (text: string) => !FORBIDS.test(text) && (asksForWeb(text) || text.trim().length >= 12);
+export const asksForWeb = (text: string) => !FORBIDS.test(text)
   && /\b(?:search (?:the web|online)|look up|research|find (?:sources|out|competitors)|web search|latest|up-to-date)\b|(?:جست.?جو|سرچ|ریسرچ|تحقیق|جدیدترین|آخرین اخبار|توی وب|در وب)/i.test(text);
 const resultSchema = z.object({ web: z.object({ results: z.array(z.object({
   title: z.string(), url: z.string(), description: z.string().optional(),

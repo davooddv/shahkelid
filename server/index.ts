@@ -26,7 +26,11 @@ import { mountHq } from './hq.ts';
 import { changeLesson, listLessons } from './tools-extra.ts';
 import { listRules, platformHealth, removeRule, saveRule, sweepPlatform } from './platform-memory.ts';
 import { businessStore, chooseGoogleAccount } from './business-intake.ts';
-import { deskCost30d, deskHasActiveReplies, googleCallback, googleSignedIn, mountDesk, recoverDeskUpdates } from './desk.ts';
+import { askQuestions, deskCost30d, deskHasActiveReplies, googleCallback, googleSignedIn, mountDesk, profileSaved, recoverDeskUpdates } from './desk.ts';
+import { mountAutomations } from './automations.ts';
+import { profileView, saveProfile } from './onboarding.ts';
+import { nextStep } from './next-step.ts';
+import { startCustomJobs } from './custom-jobs.ts';
 import { paidBoard, syncPaid, duePaidReads, setPaidWatch } from './paid.ts';
 import { reportPaidWatch } from './desk.ts';
 import { campaignFlow, mountProjects } from './projects.ts';
@@ -151,7 +155,7 @@ function projectFolder(raw: unknown, currentId?: string, atBoot = false) {
   return folder;
 }
 
-function addBusiness({ name, site_url, cwd, settings }: any) {
+function addBusiness({ name, site_url, cwd, settings }: any, into?: { id: string; settings: string }) {
   if (typeof name !== 'string' || !name.trim() || name.trim().length > 120) throw err(400, 'Enter a business name of up to 120 characters.');
   if (site_url != null && typeof site_url !== 'string') throw err(400, 'Enter a website address.');
   let site = '';
@@ -167,6 +171,11 @@ function addBusiness({ name, site_url, cwd, settings }: any) {
   if (config.goal !== undefined) config.goal = String(config.goal).trim().slice(0, 400);
   if (config.agency_model !== undefined) config.agency_model = validateAgencyModel(config.agency_model);
   delete config.creative_model;
+  if (into) {
+    exec('UPDATE workspaces SET name = ?, site_url = ?, settings = ? WHERE id = ?', name.trim(), site, JSON.stringify({ ...config, ...J<any>(into.settings, {}), ...(settings ?? {}) }), into.id);
+    bus.emit('event', { type: 'workspace', wsId: into.id, ts: now() });
+    return workspace(into.id)!;
+  }
   const managed = cwd == null || (typeof cwd === 'string' && !cwd.trim());
   const folder = managed ? resolve(PROJECTS_DIR, id) : projectFolder(cwd);
   if (managed) {
@@ -179,16 +188,31 @@ function addBusiness({ name, site_url, cwd, settings }: any) {
   bus.emit('event', { type: 'workspace', wsId: id, ts: now() });
   return workspace(id)!;
 }
-app.post('/api/workspaces', h((req) => addBusiness(req.body ?? {})));
-businessStore.create = ({ name, site }) => {
-  // A fresh install starts with one empty placeholder. The first business takes its place.
+// The page that adds a business may take over the empty placeholder of a fresh install.
+app.post('/api/workspaces', h((req) => {
+  const { replace_empty, ...body } = req.body ?? {};
+  const empty = replace_empty && !body.cwd ? emptyPlaceholder() : null;
+  return empty ? addBusiness(body, empty) : addBusiness(body);
+}));
+app.get('/api/ws/:ws/profile', h(req => profileView(wsOr404(req.params.ws))));
+app.put('/api/ws/:ws/profile', h(async req => {
+  const w = wsOr404(req.params.ws), { thread_id, lang, ...values } = req.body ?? {};
+  let saved: ReturnType<typeof saveProfile>;
+  try { saved = saveProfile(w.id, values); }
+  catch (e: any) { throw err(400, e.issues?.[0]?.message ?? e.message); }
+  bus.emit('event', { type: 'workspace', wsId: w.id, ts: now() });
+  if (typeof thread_id === 'string') await profileSaved(w.id, thread_id, saved, lang === 'fa');
+  return saved;
+}));
+app.post('/api/ws/:ws/questions', h(req => ({ thread_id: askQuestions(wsOr404(req.params.ws).id, req.body?.lang === 'fa') })));
+app.get('/api/ws/:ws/next-step', h(req => ({ step: nextStep(wsOr404(req.params.ws).id, req.query.lang === 'fa') })));
+/** A fresh install starts with one empty placeholder. The first business takes its place. */
+function emptyPlaceholder(): { id: string; settings: string } | null {
   const only = all('SELECT * FROM workspaces');
   const used = only.length !== 1 || only[0].name !== 'My workspace' || only[0].site_url || one('SELECT 1 FROM reports LIMIT 1') || Object.keys(J<any>(only[0].settings, {})).some(k => !['guardrails', 'agency_model', 'model_plan', 'connectors'].includes(k));
-  if (used) return addBusiness({ name, site_url: site });
-  exec('UPDATE workspaces SET name = ?, site_url = ? WHERE id = ?', name, site, only[0].id);
-  bus.emit('event', { type: 'workspace', wsId: only[0].id, ts: now() });
-  return workspace(only[0].id)!;
-};
+  return used ? null : only[0];
+}
+businessStore.create = ({ name, site }) => addBusiness({ name, site_url: site }, emptyPlaceholder() ?? undefined);
 app.put('/api/workspaces/:id', h((req) => {
   const w = wsOr404(req.params.id); const b = req.body ?? {};
   const folder = b.cwd && b.cwd !== w.cwd ? projectFolder(b.cwd, w.id) : w.cwd;
@@ -1113,6 +1137,7 @@ mountTrust(app, h, err, wsOr404);
 mountDesk(app, h, err, wsOr404);
 mountProjects(app, h, err);
 mountUptime(app, h, err, wsOr404);
+mountAutomations(app, h, err, wsOr404);
 mountTelegram(app, h);
 mountEvals(app, h, err, wsOr404);
 mountVideo(app, h, err, wsOr404);
@@ -1153,6 +1178,7 @@ seed();
 recoverOnBoot();
 recoverDeskUpdates();
 startScheduler();
+startCustomJobs();
 // Every business is looked at, so a problem found in one is noticed in the others before the owner meets it.
 setTimeout(() => void sweepPlatform().catch(() => {}), 120_000).unref();
 setInterval(() => void sweepPlatform().catch(() => {}), 6 * 3600_000).unref();

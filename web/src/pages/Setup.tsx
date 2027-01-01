@@ -4,6 +4,7 @@ import { Plus, RefreshCw, Trash2 } from 'lucide-react';
 import { api, fmt, useApp, useData } from '../api';
 import { Button, Callout, Card, ConfirmButton, DeptChip, Empty, Field, Input, Loading, Section, SectionNav, Select, Status, Textarea, USES_PLAN } from '../ui';
 import { KeepsRunningCard, ModelPlanCard, PhoneCard, VideoCard } from './SetupCards';
+import { BusinessQuestions } from '../BusinessQuestions';
 import { modelName } from '../shared';
 import { adsSetup } from '../ads-setup';
 import './connections.css';
@@ -76,7 +77,7 @@ function Lessons() {
   const proposed = (data ?? []).filter((l) => l.status === 'proposed');
   const active = (data ?? []).filter((l) => l.status !== 'proposed');
   const depts = [...new Set(active.map((l) => l.department as string))];
-  return <Card pad={false} title={tx('What the team has learned')} sub={tx('Each team is given its lessons at the start of every job. Yours come from the notes on your decisions. A lesson an agent suggests is used only after you accept it. Each agent\'s own working notes are in its drawer (Team and schedules).')}>
+  return <Card pad={false} title={tx('What the team has learned')} sub={tx('Each team is given its lessons at the start of every job. Yours come from the notes on your decisions. A lesson an agent suggests is used only after you accept it. Each agent\'s own working notes are in its drawer (Team and activity).')}>
     {!data ? <Loading /> : data.length === 0 ? <Empty title={tx('No lessons yet')}>{tx('When you reject a decision, or approve one with a note, your reason is kept here and given to that team from then on.')}</Empty> : <div className="rows">
       {proposed.map((l) => <div key={l.id} className="lrow" style={{ alignItems: 'flex-start', flexWrap: 'wrap' }}>
         <div className="grow" style={{ minWidth: 220 }}><div>{l.text}</div><div className="row wrap tiny muted" style={{ marginTop: 5, gap: 8 }}><Status value="suggested" label={tx('Waiting for you')} /><span>{tx('Suggested by the ')}{l.source}{tx(' on ')}{fmt.date(l.at)}</span><DeptChip dept={l.department} /></div></div>
@@ -174,6 +175,7 @@ export function Settings() {
     </Section>
 
     <Section id="business" title={tx('The business')} sub={tx('Set once: who the client is and where its files are.')}>
+    <Card title={tr('Business brief', 'پروندهٔ کسب‌وکار')} sub={tr('The owner’s answers. Every agent works from them, and the files in the project folder follow.', 'جواب‌های صاحب کسب‌وکار. همهٔ ایجنت‌ها از روی آن کار می‌کنند و فایل‌های پوشهٔ پروژه هم به‌روز می‌شوند.')}><BusinessQuestions key={ws.id} fa={fa} /></Card>
     <Card title={tx('This client')} sub={tx('Every agent is given these facts at the start of every job.')}><div className="form-grid">
       <Field label={tx('Client name')}><Input value={f.name ?? ''} onChange={(e) => set('name', e.target.value)} /></Field>
       <Field label={tx('Website')}><Input value={f.site_url ?? ''} onChange={(e) => set('site_url', e.target.value)} placeholder="https://…" /></Field>

@@ -1,6 +1,6 @@
 {
   "name": "shahkelid",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A local, approval-first marketing agency panel run by specialist AI agents for Meta Ads, Google Ads and SEO",
   "engines": {
     "node": ">=24.0.0"
@@ -26,8 +26,7 @@
     "claude",
     "mcp",
     "self-hosted",
-    "human-in-the-loop",
-    "persian"
+    "human-in-the-loop"
   ],
   "author": "Davood (https://github.com/davooddv)",
   "license": "Apache-2.0",

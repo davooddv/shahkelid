@@ -47,6 +47,7 @@ import { accountPack, CHANGE_PIPELINES, REVIEW_PIPELINES, reviewPack } from './r
 import { googlePrepare } from './google-execution.ts';
 import { metaPlanningContracts, initialWorkContext, projectReadTools, projectWriteTool, readEachRound, runWithCodexTools } from './codex-tools.ts';
 import { adsPlaybooks, businessSkillsBlock } from './business-skills.ts';
+import { profileBlock } from './onboarding.ts';
 
 export { bus };
 const emit = (type: string, payload: Record<string, unknown> = {}) => bus.emit('event', { type, ...payload, ts: now() });
@@ -193,6 +194,7 @@ function systemAppend(agentId: string, wsId: string, mode: string = 'work', code
 ${mode==='work' && !dailyAdsCheck && (s.report_profile || one('SELECT 1 FROM crm_daily WHERE workspace_id=? LIMIT 1',wsId)) ? '- Saved business totals for context only. Never cite as a fresh read or attribute to an individual campaign. '+performanceSummary(ws).replaceAll('\n\n',' ')+'\n':''}- Business goal: ${s.goal ?? '(not set)'}${s.target_cpl ? `; target cost per lead ${s.target_cpl}` : ''}
 - Guardrails: new entities always PAUSED or unpublished DRAFT when explicitly scoped to draft mode; ${g.max_budget_change_pct ? `budget changes of at most ${g.max_budget_change_pct}% per step; ` : ''}${g.max_daily_budget ? `no campaign above ${g.max_daily_budget} per day; ` : ''}every change needs owner approval.
 ${s.notes ? `- Owner notes: ${s.notes}` : ''}
+${profileBlock(ws)}
 ${focusLine(s)}${['meta', 'google'].includes(a.dept) || a.id === 'cmo' || a.id==='report-analyst' || a.id==='reporter' ? adsBrief(s) : ''}
 ${cfg?.extra_instructions ? `\n# Extra instructions from the owner for your role\n${cfg.extra_instructions}` : ''}`;
   if (dailyAdsCheck) return `

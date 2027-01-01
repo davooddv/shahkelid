@@ -41,27 +41,26 @@ function AddProject({ onClose, fa }: { onClose: () => void; fa: boolean }) {
   const { reloadBoot, setWs, toast, go } = useApp();
   const [existing, setExisting] = useState(false);
   const { data, error } = useData<any[]>(existing ? '/claude-projects' : null);
-  const [f, setF] = useState({ name: '', site_url: '', cwd: '', goal: '' });
+  const [f, setF] = useState({ name: '', site_url: '', cwd: '' });
   const [formError, setFormError] = useState('');
   const [busy, setBusy] = useState(false);
   const tr = (en: string, faText: string) => fa ? faText : en;
   const create = async () => {
     setBusy(true); setFormError('');
     try {
-      const { name, site_url, goal, cwd } = f;
-      const w = await api('/workspaces', { body: { name, site_url, cwd: existing ? cwd : '', settings: { goal, ...(fa ? { locale: 'fa' } : {}) } } });
-      await reloadBoot(); setWs(w.id); onClose(); go('/connections');
-      toast(tr(`${w.name} is ready for setup.`, `فضای کاری ${w.name} ساخته شد.`));
+      const { name, site_url, cwd } = f;
+      const w = await api('/workspaces', { body: { name, site_url, cwd: existing ? cwd : '', replace_empty: true, settings: fa ? { locale: 'fa' } : {} } });
+      const { thread_id } = await api(`/ws/${w.id}/questions`, { body: { lang: fa ? 'fa' : 'en' } });
+      await reloadBoot(); setWs(w.id); onClose(); go(businessChat(w.id, thread_id));
     } catch (e) { setFormError((e as Error).message); }
     finally { setBusy(false); }
   };
-  return <Drawer dir={fa ? 'rtl' : 'ltr'} closeLabel={tr('Close', 'بستن')} title={tr('Add a business', 'افزودن کسب‌وکار')} sub={tr('Give the team a workspace for this business and its accounts.', 'برای این کسب‌وکار و حساب‌هایش یک فضای کاری بسازید.')} onClose={onClose}
-    foot={<><Button onClick={onClose}>{tr('Cancel', 'انصراف')}</Button><Button variant="primary" busy={busy} disabled={!f.name.trim()} type="submit" form="new-business">{tr('Create workspace', 'ساخت فضای کاری')}</Button></>}>
+  return <Drawer dir={fa ? 'rtl' : 'ltr'} closeLabel={tr('Close', 'بستن')} title={tr('Add a business', 'افزودن کسب‌وکار')} sub={tr('Next, a few short questions let the team prepare its files.', 'بعد از این، با چند سؤال کوتاه پرونده‌اش آماده می‌شود.')} onClose={onClose}
+    foot={<><Button onClick={onClose}>{tr('Cancel', 'انصراف')}</Button><Button variant="primary" busy={busy} disabled={!f.name.trim()} type="submit" form="new-business">{tr('Add and continue', 'افزودن و ادامه')}</Button></>}>
     <form id="new-business" className="col connection-controls" dir={fa ? 'rtl' : 'ltr'} onSubmit={e => { e.preventDefault(); void create(); }}>
       <div className="form-grid">
         <Field label={tr('Business name', 'نام کسب‌وکار')}><Input autoFocus required maxLength={120} value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></Field>
         <Field label={tr('Website (optional)', 'وب‌سایت (اختیاری)')}><Input dir="ltr" value={f.site_url} onChange={(e) => setF({ ...f, site_url: e.target.value })} placeholder="example.com" /></Field>
-        <Field label={tr('Marketing goal (optional)', 'هدف بازاریابی (اختیاری)')} full><Input maxLength={400} value={f.goal} onChange={(e) => setF({ ...f, goal: e.target.value })} placeholder={tr('e.g. Book more consultations', 'مثلاً افزایش رزرو مشاوره')} /></Field>
       </div>
       {formError && <div role="alert"><Callout tone="warn">{formError}</Callout></div>}
       <details onToggle={e => setExisting(e.currentTarget.open)}><summary>{tr('Use an existing project folder', 'استفاده از پوشهٔ پروژهٔ موجود')}</summary>

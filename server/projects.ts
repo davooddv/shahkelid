@@ -6,6 +6,7 @@ import { basename, join, resolve } from 'node:path';
 import { planOnly } from './approval-hold.ts';
 import { all, exec, one, J } from './db.ts';
 import { removeComposio } from './connection-setup.ts';
+import { forgetJobs } from './custom-jobs.ts';
 import { forgetCollected } from './report-refresh.ts';
 
 const norm = (p: string) => resolve(p).replace(/[\\/]+$/, '').toLowerCase();
@@ -55,6 +56,7 @@ export function mountProjects(app: any, h: (fn: (req: any, res: any) => any) => 
     exec('DELETE FROM schedules WHERE workspace_id = ?', req.params.id);
     exec('DELETE FROM paid_watches WHERE workspace_id = ?', req.params.id);
     forgetCollected(req.params.id);
+    forgetJobs(req.params.id);
     // Its Google sign-in goes too, unless another business relies on it.
     removeComposio(req.params.id);
     return { ok: true };

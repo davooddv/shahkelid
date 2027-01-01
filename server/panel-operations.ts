@@ -4,12 +4,13 @@ import { decideAction } from './decisions.ts';
 import { AGENTS, agentById, pipelineById } from './registry.ts';
 import { scheduleSettings, updateSchedule } from './scheduler.ts';
 import { businessSkillDraft, readBusinessSkill, skillFile, writeBusinessSkill } from './business-skills.ts';
+import { deleteJob, job, jobFields, prepareJob, saveJob } from './custom-jobs.ts';
 import { planOf } from './capabilities.ts';
 import { reportProfile } from './reporting.ts';
 
-export const panelMap = 'Director chat handles context, delegation, confirmed settings and individual ad approvals. Connections manages accounts and models. Team manages agents and schedules. Activity shows runs. Reports holds deliverables. Only the operator applies one approved live change and verifies it. The language and the light or dark look change at the top of the panel, or when the owner writes “dark mode” or “switch the panel to English” here.';
+export const panelMap = 'Director chat handles context, delegation, confirmed settings and individual ad approvals. Connections manages accounts and models. Automations shows everything that runs by itself, its last results and its timetable. Team manages agents. Activity shows runs. Reports holds deliverables. Only the operator applies one approved live change and verifies it. The language and the light or dark look change at the top of the panel, or when the owner writes “dark mode” or “switch the panel to English” here.';
 
-export const panelSection = z.enum(['workspace', 'schedules', 'team', 'decisions', 'navigation']);
+export const panelSection = z.enum(['workspace', 'schedules', 'automations', 'team', 'decisions', 'navigation']);
 const profilePatch = z.strictObject({
   name: z.string().trim().min(1).max(120).optional(),
   goal: z.string().trim().max(400).optional(),
@@ -44,6 +45,9 @@ const changeSchema = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('agent'), agent_id: z.string().min(1), enabled: z.boolean() }),
   z.strictObject({ type: z.literal('model'), mode: z.enum(['auto', 'balanced', 'best', 'saver']) }),
   z.strictObject({ type: z.literal('decision'), id: z.string().min(1), outcome: z.enum(['approve', 'reject']) }),
+  // A task of the owner's own that repeats. Without id it is new; with id only the sent values change; remove deletes it.
+  z.strictObject({ type: z.literal('automation'), id: z.string().min(1).optional(), remove: z.literal(true).optional(), values: jobFields.partial().strict().optional() })
+    .refine(v => v.remove ? !!v.id : !!v.values && Object.keys(v.values).length > 0, 'Send values for the automation, or its id with remove.'),
   // A playbook for this business only, saved in its project folder. General know-how belongs in the shared agency skills.
   z.strictObject({ type: z.literal('skill'), name: z.string().trim().min(2).max(63), description: z.string().trim().min(20).max(240),
     instructions: z.string().trim().min(80).max(12000) }),
@@ -68,7 +72,9 @@ export function panelState(wsId: string, section: z.infer<typeof panelSection>) 
     }
     case 'decisions': return all(`SELECT id, title, status, risk, platform FROM actions WHERE workspace_id = ?
       AND status IN ('proposed', 'approved') ORDER BY created_at DESC LIMIT 20`, wsId);
-    case 'navigation': return { overview: panelMap, paths: ['#/desk', '#/connections/models', '#/settings', '#/team', '#/team/activity', '#/team/schedules', '#/reports', '#/approvals'] };
+    // The chat reads these from automations.ts, with the last result of each.
+    case 'automations': return [];
+    case 'navigation': return { overview: panelMap, paths: ['#/desk', '#/connections/models', '#/settings', '#/team', '#/team/activity', '#/automations', '#/reports', '#/approvals'] };
   }
 }
 
@@ -83,7 +89,7 @@ function settingValues(ws: any): Record<string, unknown> {
 export function preparePanelChange(wsId: string, change: Change) {
   const ws = workspace(wsId);
   if (!ws) throw new Error('Business not found.');
-  const result = (title: string, fields: ReviewField[], apply: () => void, event: 'workspace' | 'schedule' | 'agent_model' | 'action', version: unknown = fields) => {
+  const result = (title: string, fields: ReviewField[], apply: () => unknown, event: 'workspace' | 'schedule' | 'agent_model' | 'action', version: unknown = fields) => {
     if (fields.every(field => JSON.stringify(field.before) === JSON.stringify(field.after))) throw new Error('This change is already in place.');
     return { title, fields, apply, event, version: JSON.stringify(version) };
   };
@@ -127,6 +133,18 @@ export function preparePanelChange(wsId: string, change: Change) {
       return result(channel + (pipeline?.name ?? row.pipeline_id),
         Object.entries(after.every_days % 7 ? { ...after, weekday: null } : after).map(([field, value]) => ({ field, before: before[field as keyof typeof before], after: value })),
         () => { updateSchedule(row, after); }, 'schedule');
+    }
+    case 'automation': {
+      if (change.remove) {
+        const old = job(change.id!);
+        if (old?.workspace_id !== wsId) throw new Error('Automation not found in this business.');
+        return result(`Delete automation: ${old.title}`, [{ field: 'title', before: old.title, after: null }], () => { deleteJob(wsId, old.id); }, 'schedule', old);
+      }
+      const { old, next } = prepareJob(wsId, change.values, change.id);
+      const before = old && { ...old, enabled: !!old.enabled } as Record<string, unknown>;
+      return result(old ? `Automation: ${old.title}` : 'New automation', (['title', 'instruction', 'every_days', 'weekday', 'at_time', 'enabled'] as const)
+        .filter(field => old || next[field] != null).map(field => ({ field, before: before?.[field] ?? null, after: next[field] ?? null })),
+        () => saveJob(wsId, change.values, change.id), 'schedule');
     }
     case 'agent': {
       const agent = agentById(change.agent_id);

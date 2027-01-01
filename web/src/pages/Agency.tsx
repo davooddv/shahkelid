@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Play, Square } from 'lucide-react';
 import { api, fmt, useApp, useData } from '../api';
 import { Avatar, Card, ConfirmButton, DeptChip, Empty, Input, Loading, Seg, Status, Toggle, USES_PLAN, agentName } from '../ui';
-import { AgentCard, AgentDrawer, CycleRuns, ReportList, RunDrawer, saveSchedule, triggerLabel, weekdayName } from '../shared';
+import { AgentCard, AgentDrawer, CycleRuns, ReportList, RunDrawer, triggerLabel } from '../shared';
 import { Checklist } from '../Checklist';
 import { Digest } from '../Digest';
 import { Reporting } from './Reporting';
@@ -35,47 +35,32 @@ function Activity() {
   </>;
 }
 
-type View = 'team' | 'activity' | 'schedules' | 'scores' | 'tests';
+type View = 'team' | 'activity' | 'scores' | 'tests';
 export function Team() {
   const { boot, ws, toast, route, go } = useApp();
   const fa = isPersian();
   const { data } = useData<any>(`/ws/${ws.id}/team`, ['run', 'agent_model', 'model_login', 'connection']);
   const { data: runs } = useData<any[]>(`/ws/${ws.id}/runs?limit=30`, ['run']);
-  const { data: schedules, reload } = useData<any[]>(`/ws/${ws.id}/schedules`, ['schedule']);
   const [open, setOpen] = useState<string | null>(null);
   const [search, setSearch] = useState('');
   // The view is part of the address (#/team/scores, #/team/tests/<agent>), so a link can open it.
-  const view: View = route[1] === 'scores' || route[1] === 'tests' || route[1] === 'schedules' || route[1] === 'activity' ? route[1] : 'team';
+  const view: View = route[1] === 'scores' || route[1] === 'tests' || route[1] === 'activity' ? route[1] : 'team';
   const running = new Set((runs ?? []).filter((r) => r.status === 'running').map((r) => r.agent_id));
   const card = (id: string) => { const a = boot.agents.find((x) => x.id === id); if (!a) return null; return <AgentCard key={id} a={a} row={data?.agents.find((x: any) => x.id === id)} running={running.has(id)} onOpen={() => setOpen(id)} />; };
-  const save = (s: any, patch: any) => saveSchedule(s, patch, toast).then(reload);
   const term = search.trim().toLowerCase();
   const matches = term ? boot.agents.filter((a) => `${a.name} ${a.title} ${boot.departments.find((d) => d.id === a.dept)?.name ?? ''}`.toLowerCase().includes(term)) : [];
   const tab = view === 'tests' ? 'scores' : view;
   const about: Record<View, [string, string]> = {
     team: [`Your ${boot.agents.length} agents. Pick one to see its role, recent jobs and tools.`, `${boot.agents.length} ایجنت تو. روی هرکدام بزن تا نقش، کارهای اخیر و ابزارش را ببینی.`],
     activity: ['What was done, what is stuck and what needs you.', 'چه کاری انجام شد، چه چیزی گیر کرده و چه چیزی به تو نیاز دارد.'],
-    schedules: ['Work that repeats by itself, and when.', 'کارهایی که خودکار تکرار می‌شوند و زمان هرکدام.'],
     scores: ['Manager scores, approvals and results of each agent.', 'امتیاز مدیر، تأییدها و نتیجهٔ کار هر ایجنت.'],
     tests: ['Practice cases that show whether each agent still does the right thing.', 'سناریوهای تمرینی که نشان می‌دهد هر ایجنت هنوز درست کار می‌کند یا نه.'],
   };
   return <div className="page">
     <div className="page-head"><div className="grow"><h1>{fa ? 'تیم و فعالیت' : 'Team and activity'}</h1><div className="sub">{about[view][fa ? 1 : 0]}</div></div>
-      <Seg value={tab} onChange={(v) => go(v === 'team' ? '/team' : `/team/${v}`)} options={[{ value: 'team', label: fa ? 'ایجنت‌ها' : 'Agents' }, { value: 'activity', label: fa ? 'فعالیت‌ها' : 'Activity' }, { value: 'schedules', label: fa ? 'زمان‌بندی' : 'Schedules' }, { value: 'scores', label: fa ? 'کیفیت کار' : 'Quality' }]} /></div>
+      <Seg value={tab} onChange={(v) => go(v === 'team' ? '/team' : `/team/${v}`)} options={[{ value: 'team', label: fa ? 'ایجنت‌ها' : 'Agents' }, { value: 'activity', label: fa ? 'فعالیت‌ها' : 'Activity' }, { value: 'scores', label: fa ? 'کیفیت کار' : 'Quality' }]} /></div>
     {tab === 'scores' && <Seg value={view} onChange={(v) => go(`/team/${v}`)} options={[{ value: 'scores', label: fa ? 'کارنامه' : 'Scorecards' }, { value: 'tests', label: fa ? 'آزمون‌ها' : 'Practice tests' }]} />}
-    {view === 'activity' ? <Activity /> : view === 'scores' ? <Scorecards onOpen={setOpen} /> : view === 'tests' ? <Tests openAgent={route[2]} onOpenAgent={(id) => go(id ? `/team/tests/${id}` : '/team/tests')} /> : view === 'schedules' ?
-    <Card pad={false} title={tx('Schedules')} sub={tx('Cycles that repeat. Every schedule starts off. A schedule runs while this computer is on.')}>
-      {!schedules ? <Loading /> : <div className="table-wrap"><table className="table schedules"><thead><tr><th>{tx('Cycle')}</th><th className="hide-sm">{tx('Team')}</th><th className="hide-sm">{tx('Who does it, in order')}</th><th>{tx('Every')}</th><th>{tx('At')}</th><th>{tx('Next run')}</th><th>{tx('On')}</th><th></th></tr></thead>
-        <tbody>{schedules.map((s) => { const p = boot.pipelines.find((x) => x.id === s.pipeline_id); if (!p) return null; return <tr key={s.id}>
-          <td><b>{p.name}</b><span className="tiny muted show-sm">{boot.departments.find((d) => d.id === p.dept)?.name ?? ''}</span></td><td className="hide-sm"><DeptChip dept={p.dept} /></td><td className="small dim hide-sm">{p.steps.map((x: string) => agentName(boot, x)).join(' → ')}</td>
-          <td data-label={tx('Every')}><div className="row" style={{ gap: 6 }}><Input type="number" min={1} max={90} defaultValue={s.every_days} key={`d${s.every_days}`} style={{ width: 60 }} onBlur={(e) => Number(e.target.value) !== s.every_days && save(s, { every_days: Number(e.target.value) })} aria-label={tx`${p.name}: every how many days`} /><span className="small muted">{tx('days')}</span>
-            {s.every_days % 7 === 0 && <select className="select" style={{ width: 112 }} aria-label={tx`${p.name}: day of the week`} value={s.weekday ?? ''} onChange={(e) => save(s, { weekday: e.target.value === '' ? null : Number(e.target.value) })}>
-              <option value="">{tx('any day')}</option>{(fa ? [6, 0, 1, 2, 3, 4, 5] : [1, 2, 3, 4, 5, 6, 0]).map(day => <option key={day} value={day}>{weekdayName(day, fa)}</option>)}</select>}</div></td>
-          <td data-label={tx('At')}><Input type="time" defaultValue={s.at_time} key={`t${s.at_time}`} style={{ width: 128 }} onBlur={(e) => e.target.value !== s.at_time && save(s, { at_time: e.target.value })} aria-label={tx`${p.name}: time of day`} /></td>
-          <td className="small" data-label={tx('Next run')}>{s.enabled ? fmt.until(s.next_run_at) : <span className="muted">{tx('off')}</span>}</td>
-          <td data-label={tx('On')}><Toggle on={!!s.enabled} onChange={(v) => save(s, { enabled: v })} label={tx`Schedule ${p.name}`} /></td>
-          <td className="r"><ConfirmButton calm icon={<Play />} text={tx('Run now')} label={tx`Start the ${p.name} cycle now. ${USES_PLAN}`} confirmLabel={tx('Yes, start it')} onConfirm={() => api(`/ws/${ws.id}/pipelines/${p.id}/run`, { body: {} }).then(() => toast(tx`${p.name} started. Follow it in Activity.`)).catch((e) => toast(e.message, true))} /></td></tr>; })}</tbody></table></div>}
-    </Card> : <>
+    {view === 'activity' ? <Activity /> : view === 'scores' ? <Scorecards onOpen={setOpen} /> : view === 'tests' ? <Tests openAgent={route[2]} onOpenAgent={(id) => go(id ? `/team/tests/${id}` : '/team/tests')} /> : <>
     <Input type="search" aria-label={tx('Find an agent')} placeholder={tx('Find an agent by name, role or team')} value={search} onChange={(e) => setSearch(e.target.value)} style={{ maxWidth: 380 }} />
     {term ? matches.length ? <div className="agent-grid">{matches.map((a) => card(a.id))}</div> : <Empty title={tx('No agents match your search')} /> : <>
     <div className="col org-top" data-dept="exec" style={{ alignItems: 'center', gap: 8 }}>

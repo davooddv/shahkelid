@@ -30,7 +30,7 @@ export function Checklist({ onFocus }: { onFocus: () => void }) {
     { key: 'result', text: tx('What a good ads result means is written down'), done: ads.conversion, optional: true, where: tx('Settings'), go: () => go('/settings/ads') },
     { key: 'alerts', text: tx('Alert rules and their required targets are set'), done: ads.alerts && !ads.needsBudget && !ads.needsTarget, optional: true, where: tx('Settings'), go: () => go('/settings/ads') },
     { key: 'focus', text: tx('This week\'s focus is set'), done: has('focus'), where: tx('Set it here'), go: onFocus },
-    { key: 'daily', text: tx('At least one daily ads check is switched on'), done: schedules ? schedules.some((x) => ['meta-pulse', 'gads-pulse'].includes(x.pipeline_id) && x.enabled && x.every_days === 1) : null, optional: true, where: tx('Team and activity'), go: () => go('/team/schedules') },
+    { key: 'daily', text: tx('At least one daily ads check is switched on'), done: schedules ? schedules.some((x) => ['meta-pulse', 'gads-pulse'].includes(x.pipeline_id) && x.enabled && x.every_days === 1) : null, optional: true, where: tx('Automations'), go: () => go('/automations') },
     // The two optional lines come from routes an older, not yet restarted panel does not have: they are left out until it answers.
     ...(noPhone && !phone ? [] : [{ key: 'phone', text: tx('Your phone is linked'), done: phone ? phone.state === 'linked' : null, optional: true, where: tx('Connections'), go: () => go('/connections/phone') }]),
     ...(noTests && !tests ? [] : [{ key: 'tests', text: tx('The agents\' tests have been run once'), done: tests ? (tests.agents ?? []).some((a: any) => a.ran > 0) : null, optional: true, where: tx('Team and activity'), go: () => go('/team/tests') }]),

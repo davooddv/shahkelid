@@ -135,7 +135,7 @@ export function BusinessDesk({ fa, onReport }: { fa: boolean; onReport: (id: str
             {business.pending + business.approved + business.applying + business.failed > 0 &&
               <button className="btn" onClick={() => setDecisions(business)}><Inbox aria-hidden />{fa ? 'بررسی تصمیم‌ها' : 'Review decisions'}</button>}
             <button className="linkish" onClick={() => setWs(business.id, '/team/activity')}>{fa ? 'فعالیت‌ها' : 'Activity'}</button>
-            <button className="linkish" onClick={() => setWs(business.id, '/team/schedules')}>{fa ? 'زمان‌بندی' : 'Schedules'}</button>
+            <button className="linkish" onClick={() => setWs(business.id, '/automations')}>{fa ? 'کارهای خودکار' : 'Automations'}</button>
             <button className="linkish" onClick={() => setWs(business.id, '/connections')}>{fa ? 'اتصال‌ها' : 'Connections'}</button>
           </div>
         </article>

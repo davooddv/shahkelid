@@ -1,0 +1,22 @@
+.bq { display: flex; flex-direction: column; gap: 16px; }
+.bq fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.bq legend { padding: 0; margin-bottom: 8px; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.bq-steps { list-style: none; margin: 0; padding: 0 0 12px; display: flex; flex-wrap: wrap; gap: 6px 18px; border-bottom: 1px solid var(--line); }
+.bq-steps button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; color: var(--ink-3); padding: 4px 0; }
+.bq-steps button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.bq-steps button:disabled { cursor: default; opacity: 0.65; }
+.bq-steps button span { width: 21px; height: 21px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line-2, var(--line)); font-size: 12px; }
+.bq-steps button[aria-current] { color: var(--ink); font-weight: 620; }
+.bq-steps button[aria-current] span { background: var(--btn); border-color: var(--btn); color: var(--surface); }
+.bq-picks { display: flex; flex-wrap: wrap; gap: 8px; }
+.bq-picks button { font: inherit; font-size: 13.5px; cursor: pointer; padding: 8px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); }
+.bq-picks button:hover { border-color: var(--ink-3); }
+.bq-picks button[aria-pressed=true] { background: var(--accent-soft, var(--surface)); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.bq-hint { margin: -6px 0 0; color: var(--ink-3); line-height: 1.6; }
+.bq-foot { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+@media (max-width: 720px) { .bq-foot .btn { flex: 1 1 auto; } }
+
+/* The one step the Director recommends now. */
+.dh-next { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 0 0 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); text-align: start; }
+.dh-next div { flex: 1 1 260px; min-width: 0; font-size: 14px; line-height: 1.6; color: var(--ink-2); overflow-wrap: anywhere; }
+.dh-next b { display: block; font-size: 13px; font-weight: 620; color: var(--accent-ink); }

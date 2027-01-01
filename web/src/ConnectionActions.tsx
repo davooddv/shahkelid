@@ -1,11 +1,12 @@
 import { tx } from './i18n';
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { BarChart3, CalendarClock, PanelsTopLeft, ExternalLink, Globe, Link2, Megaphone, MousePointerClick, RefreshCw, Sparkles } from 'lucide-react';
+import { BarChart3, CalendarClock, ClipboardList, PanelsTopLeft, ExternalLink, Globe, Link2, Megaphone, MousePointerClick, RefreshCw, Sparkles } from 'lucide-react';
 import { api, useApp, useData } from './api';
 import { agentName, Button, Callout, ConfirmButton, Field, Input, Loading, Select, USES_PLAN } from './ui';
 import { ReportDrawer, ReportList, RunDrawer } from './shared';
 import { MetaConnection } from './pages/MetaConnection';
 import { CrmSetup } from './CrmSetup';
+import { BusinessQuestions } from './BusinessQuestions';
 import { BusinessDecisionList } from './pages/BusinessDesk';
 
 const AgencyModels = lazy(() => import('./pages/ModelConnections').then(module => ({ default: module.AgencyModelsCard })));
@@ -29,6 +30,7 @@ export const connectionActions = {
   models: { get title() { return tx('Model accounts'); }, get description() { return tx('Sign in or connect a model API key'); }, Icon: Sparkles },
   schedule: { get title() { return tx('Schedule work'); }, get description() { return tx('Set up recurring checks and drafts'); }, Icon: CalendarClock },
   workspace: { get title() { return tx('Project website'); }, get description() { return tx('Set the website the team works on'); }, Icon: Globe },
+  profile: { get title() { return tx('Starting questions'); }, get description() { return tx('What every specialist should know about the business'); }, Icon: ClipboardList },
   check: { get title() { return tx('Check connections'); }, get description() { return tx('Read a sample from each account'); }, Icon: RefreshCw },
   directory: { get title() { return tx('Workspace connections'); }, get description() { return tx('Find the services your work needs'); }, Icon: Link2 },
   approvals: { get title() { return tx('Advertising decisions'); }, get description() { return tx('Review and apply approved decisions'); }, Icon: Megaphone },
@@ -406,6 +408,7 @@ export function ConnectionActionPanel({ target, threadId, toolkit, itemId, fa = 
   }
   if (target === 'schedule') return threadId ? <ScheduleSetup threadId={threadId} /> : null;
   if (target === 'workspace') return <ProjectWebsite onSaved={onWebsiteSaved} fa={fa} />;
+  if (target === 'profile') return <BusinessQuestions key={ws.id} fa={fa} threadId={threadId} />;
   if (target === 'directory') return <SetupDirectory threadId={threadId} fa={fa} />;
   if (target === 'crm') return <><CrmSetup key={ws.id} initial={toolkit} fa={fa} /><a className="btn" href={'#/reports/business/'+ws.id+'/import'}>{fa?'ورود آمار لیدها و فروش':'Import leads and sales'}</a></>;
   if (target === 'composio') {

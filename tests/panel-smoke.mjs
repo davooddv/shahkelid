@@ -454,7 +454,7 @@ try {
     }
     const paths = ['desk', 'desk/business/' + ws[1].id, 'approvals', 'connections', 'connections/models',
       'connections/google-ads', 'connections/meta-ads', 'connections/gsc', 'seo', 'meta', 'meta/campaigns', 'meta/briefs', 'google', 'google/campaigns', 'google/briefs', 'reports', 'reports/live', 'reports/agents','reports/agents/meta-builder','reports/library','connections/crm','hq',
-      'activity', 'team', 'team/schedules', 'team/scores', 'team/tests', 'settings'];
+      'activity', 'team', 'automations', 'team/scores', 'team/tests', 'settings'];
     for (const path of paths) {
       if(path==='reports/live'){
         await page.route('**/api/ws/*/paid/*/report',route=>{

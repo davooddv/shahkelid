@@ -1,0 +1,34 @@
+/* The Automations page: one row per thing that runs by itself. Colours come from theme.css tokens only. */
+.au-sum { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: var(--ink-2); }
+.au-sum b { color: var(--ink); font-weight: 650; }
+.au-sum .bad { color: var(--bad); }
+.au-list { list-style: none; margin: 0; padding: 0; }
+.au-list > li { padding: 16px 18px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 14px; align-items: start; }
+.au-list > li + li { border-top: 1px solid var(--line); }
+.au-main { min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.au-main h3 { margin: 0; font-size: 15.5px; font-weight: 620; line-height: 1.4; overflow-wrap: anywhere; }
+.au-when { display: flex; flex-wrap: wrap; gap: 3px 14px; font-size: 13.5px; color: var(--ink-2); }
+.au-when .soon { color: var(--accent-ink); }
+.au-task { font-size: 13.5px; line-height: 1.6; color: var(--ink-3); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 0; }
+.au-last { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 13.5px; color: var(--ink-3); }
+.au-said { margin: 0; font-size: 13.5px; line-height: 1.65; color: var(--ink-2); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.au-dots { display: inline-flex; gap: 4px; align-items: center; }
+.au-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--s-resting); }
+.au-dots i.succeeded { background: var(--s-done); } .au-dots i.failed { background: var(--s-failed); } .au-dots i.partial { background: var(--mark); box-shadow: 0 0 0 1px rgba(23, 27, 46, 0.35); } .au-dots i.running { background: var(--s-working); }
+/* Text in another language keeps its own direction but lines up with the page. */
+.au-main [dir=auto] { text-align: match-parent; }
+.au-act { display: flex; align-items: center; gap: 8px; }
+.au-act .toggle { margin-inline-start: 4px; }
+.au-foot { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+.au-off summary { cursor: pointer; padding: 15px 18px; font-weight: 620; list-style: revert; }
+.au-off[open] summary { border-bottom: 1px solid var(--line); }
+.au-plain { width: 100%; }
+.au-form { display: flex; flex-direction: column; gap: 18px; }
+.au-form .au-time { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.au-ideas { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 720px) {
+  .au-list > li { grid-template-columns: auto minmax(0, 1fr); padding: 15px 14px; }
+  .au-act { grid-column: 2; margin-top: 6px; flex-wrap: wrap; }
+  .au-act .toggle { margin-inline-start: auto; }
+  .page-head .au-head-act { width: 100%; }
+}

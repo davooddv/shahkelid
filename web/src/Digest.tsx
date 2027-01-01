@@ -32,7 +32,7 @@ export function Digest({ editFocus = 0 }: { /** Raised by the set-up checklist t
     .then(() => { toast((draft ?? '').trim() ? tx('Focus saved. The team plans around it from the next job.') : tx('Focus cleared.')); setDraft(null); return reloadBoot(); })
     .catch((e) => toast(e.message, true)).finally(() => setSaving(false)); };
   const again = (c: any) => rerunCycle(ws.id, c).then(() => { toast(tx`${tx(c.name)} started again.`); reload(); }).catch((e) => toast(e.message, true));
-  const openStuck = (s: any) => s.run_id ? setRun(s.run_id) : go(s.kind === 'schedules' ? '/team' : '/connections/accounts');
+  const openStuck = (s: any) => s.run_id ? setRun(s.run_id) : go(s.kind === 'schedules' ? '/automations' : '/connections/accounts');
   useEffect(() => { if (editFocus > 0) { setDraft(focus); top.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, [editFocus]);
   const n = data?.needs_you;
   const outcomes: any[] = data?.done.outcomes ?? []; // results of applied changes checked in the last day
@@ -63,7 +63,7 @@ export function Digest({ editFocus = 0 }: { /** Raised by the set-up checklist t
         <div className="digest-col"><h3>{tx('Stuck ')}<span className="muted num">{data.stuck.length || ''}</span></h3>
           {data.stuck.length === 0 ? <p className="small muted">{tx('Nothing failed in the last two days. A cycle that stops, or a connection that breaks, is listed here with what to do.')}</p>
             : data.stuck.map((s: any) => <Item key={`${s.kind}${s.id}`} dot={s.status === 'degraded' || s.kind === 'schedules' ? 'medium' : 'high'} title={tx(s.name)}
-              sub={<>{tx(s.reason)}{s.late ? tx` It ${LATE}.` : ''}{s.kind === 'connection' ? tx(' Open Connections for the fix.') : s.kind === 'schedules' ? tx(' Switch one on under Schedules.') : s.fix ? tx` Fix: ${s.fix}` : ''}{s.at ? ` (${fmt.ago(s.at)})` : ''}</>} onOpen={() => openStuck(s)}
+              sub={<>{tx(s.reason)}{s.late ? tx` It ${LATE}.` : ''}{s.kind === 'connection' ? tx(' Open Connections for the fix.') : s.kind === 'schedules' ? tx(' Switch one on under Automations.') : s.fix ? tx` Fix: ${s.fix}` : ''}{s.at ? ` (${fmt.ago(s.at)})` : ''}</>} onOpen={() => openStuck(s)}
               after={s.kind === 'cycle' && s.pipeline_id ? <ConfirmButton calm text={tx('Run again')} icon={<RotateCcw />} label={tx`Run this cycle again with the same settings. ${USES_PLAN}`} confirmLabel={tx('Yes, run it again')} onConfirm={() => again(s)} /> : undefined} />)}
         </div>
         <div className="digest-col"><h3>{tx('Needs you ')}<span className="muted num">{n.total || ''}</span></h3>

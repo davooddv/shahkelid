@@ -1,6 +1,6 @@
 # Shahkelid design
 
-Chat is the work surface. The rail lists the Agency Director first, then this business's Report and Connections, then its channels, then the agency behind them. Everything stays visible on a wide screen and moves under More on a phone. Approvals happen in chat. A department page presents its records and offers one clear way to ask for the next job in chat.
+Chat is the work surface. The rail lists the Agency Director first, then this business's Report, Automations and Connections, then its channels, then the agency behind them. Everything stays visible on a wide screen and moves under More on a phone. Approvals happen in chat. A department page presents its records and offers one clear way to ask for the next job in chat.
 
 Show one status derived from saved work and its approval. Let the owner review evidence and explicit approvals inside the conversation. Show supporting briefs, agent progress and manual controls on demand. Keep new ads paused through the operator flow.
 

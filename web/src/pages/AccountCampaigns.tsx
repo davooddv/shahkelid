@@ -141,7 +141,7 @@ export function AccountCampaigns({ board, platform, overview, reload }: {
       {overview && snap && <button onClick={() => go('/'+channel+'/campaigns')}><ArrowUpRight />{t('View campaigns','دیدن کمپین‌ها')} · {rows.length}</button>}
       <button onClick={() => go('/'+channel+'/briefs')}><FilePenLine />{t('Local briefs','پیش‌نویس‌های محلی')} · {board.drafts}</button>
       {!overview && <button onClick={() => go('/settings/ads')}><Target />{event || t('Set conversion goal','تعیین هدف تبدیل')}</button>}
-      <button onClick={() => go('/team/schedules')}><CalendarClock />{board.monitoring.length ? t('Scheduled reviews','بررسی‌های فعال')+' · '+board.monitoring.length : t('Schedule a review','زمان‌بندی تحلیل')}</button>
+      <button onClick={() => go('/automations')}><CalendarClock />{board.monitoring.length ? t('Scheduled reviews','بررسی‌های فعال')+' · '+board.monitoring.length : t('Schedule a review','زمان‌بندی تحلیل')}</button>
     </div>
     {(snap || track) && <div className="pa-watch"><Bell /><div className="grow">
       <b>{track ? t('Daily account check on','پایش روزانه روشن است') : t('Check this account daily','پایش روزانهٔ حساب')}</b>

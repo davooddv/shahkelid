@@ -1,3 +1,4 @@
+import '../business-questions.css';
 import { isPersian, tx } from '../i18n';
 import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowUp, ArrowUpRight, Building2, CalendarClock, ChartNoAxesColumn, Check, ChevronDown, Copy, FileText, History,
@@ -245,6 +246,12 @@ export default function DirectorHome({ business }: { business: boolean }) {
     else if ((row.meta.setup || row.meta.googleBrowser) && Date.now() - Date.parse(row.ts) < 6 * 3600_000) activeSetup.set(row.thread_id, row.id);
   }
   const lastRow = rows.at(-1);
+  // A chat that went quiet greets the owner with what to do now, unless something in it still waits for an answer.
+  const focus = scope.length === 1 ? scope[0] : boot.workspaces.length === 1 ? boot.workspaces[0].id : null;
+  const { data: advice } = useData<{ step: { text: string; choice: string } | null }>(focus ? `/ws/${focus}/next-step?lang=${fa ? 'fa' : 'en'}` : null, ['workspace', 'pipeline', 'action', 'schedule', 'connection']);
+  const quiet = !!lastRow && !active && !pending && !lastRow.meta.choices?.length && !activeSetup.size && Date.now() - Date.parse(lastRow.ts) > 3600_000;
+  const nextStrip = advice?.step && focus ? <section className="dh-next" dir={dir}><div><b>{t('Recommended next', 'قدم بعدی پیشنهادی')}</b>{advice.step.text}</div>
+    <button type="button" className="btn primary" disabled={active} onClick={() => void send(advice.step!.choice, [focus], true)}><bdi>{advice.step.choice}</bdi></button></section> : null;
   const openReview = lastRow?.meta.setup === 'approvals' && activeSetup.get(lastRow.thread_id) === lastRow.id ? lastRow : null;
 
   const listTimer=useRef<number|undefined>(undefined);
@@ -293,7 +300,8 @@ export default function DirectorHome({ business }: { business: boolean }) {
   useLayoutEffect(() => {
     const el = scroll.current;
     if (el && beforeHeight.current) { el.scrollTop += el.scrollHeight - beforeHeight.current; beforeHeight.current = 0; }
-    else if (pinned.current) bottom();
+    // An empty chat is a page to read from the top, not a conversation to catch up with.
+    else if (pinned.current && (rows.length || pending)) bottom();
   }, [feed, pending, clarify, older]);
   // Keep the older end of an expanded transcript when a new message moves the server's 60-row window.
   useEffect(() => {
@@ -526,12 +534,14 @@ export default function DirectorHome({ business }: { business: boolean }) {
             <h2>{t('What should we work on?', 'امروز از کجا شروع کنیم؟')}</h2>
             <p>{t('Ask about your campaigns, review results or assign a task.', 'از کمپین‌ها بپرس، نتایج را بررسی کن یا کاری به تیم بسپار.')}</p>
             {!!businesses?.length && <Businesses fa={fa} list={business ? businesses.filter(b => b.id === ws.id) : businesses} />}
+            {nextStrip}
             <div className="dh-starters">{starters.map(({ Icon, label, detail, prompt, direct }) =>
               <button type="button" key={label} disabled={sending || voice.phase !== 'idle' || !!draft} onClick={() => {
                 if (direct) void send(prompt);
                 else { setDraft(prompt); box.current?.focus(); }
               }}><span className="dh-tile"><Icon /></span><span><b>{label}</b><small>{detail}</small></span><ArrowUpRight /></button>)}</div>
           </div> : rows.map(message)}
+          {quiet && nextStrip}
           {showPending && <div className="dh-turn me"><div className="dk-me" dir="auto">{pending.text}</div></div>}
           {(busy.length ? busy : sending ? [{ id: 'pending', name: scopeName, partial: '' }] : []).map(row => <div key={row.id} className="dh-turn them">
             {row.partial ? <div className="dk-them" dir="auto"><Markdown text={row.partial} /></div>

@@ -1,6 +1,6 @@
 import { tx } from './i18n';
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ChartNoAxesCombined, MessagesSquare, Moon, Plug, SlidersHorizontal, Sun, Users } from 'lucide-react';
+import { CalendarClock, ChartNoAxesCombined, MessagesSquare, Moon, Plug, SlidersHorizontal, Sun, Users } from 'lucide-react';
 import { AppCtx, api, inPersian, useData, useLive, useOffline, type Boot } from './api';
 import { chooseLanguage, setPersian, wantsPersian, type PanelLanguage } from './i18n';
 
@@ -20,6 +20,7 @@ const Seo = lazy(() => import('./pages/Seo'));
 const Paid = lazy(() => import('./pages/Paid'));
 const Reports = lazy(() => import('./pages/Agency').then(module => ({ default: module.Reports })));
 const Team = lazy(() => import('./pages/Agency').then(module => ({ default: module.Team })));
+const Automations = lazy(() => import('./pages/Automations'));
 const Connections = lazy(() => import('./pages/Connections'));
 const Settings = lazy(() => import('./pages/Setup').then(module => ({ default: module.Settings })));
 
@@ -33,6 +34,10 @@ const parse = () => {
   if (['hq', 'overview', 'activity'].includes(route[0])) {
     history.replaceState(null, '', '#/team/activity');
     return ['team', 'activity'];
+  }
+  if (route[0] === 'schedules' || (route[0] === 'team' && route[1] === 'schedules')) {
+    history.replaceState(null, '', '#/automations');
+    return ['automations'];
   }
   return route;
 };
@@ -148,7 +153,7 @@ export default function App() {
   const item = (path: string, label: string, Icon: any, count?: number) => <a className={`nav-item ${page === path ? 'on' : ''}`} href={`#/${path}`} aria-current={page === path ? 'page' : undefined}><Icon />{label}{count ? <span className="nav-count" aria-label={tx`${count} waiting`}>{count}</span> : null}</a>;
   const dept = (path: string, label: string) => <a className={`nav-item dept ${page === path ? 'on' : ''}`} data-dept={path} href={`#/${path}`} aria-current={page === path ? 'page' : undefined}><DeptMark dept={path} size="sm" />{label}</a>;
   const appearance = <Appearance fa={fa} dark={dark} onLanguage={speak} onDark={next => setTheme(next ? 'dark' : 'light')} />;
-  const known = ['desk', 'seo', 'meta', 'google', 'approvals', 'team', 'reports', 'connections', 'settings'].includes(page);
+  const known = ['desk', 'seo', 'meta', 'google', 'approvals', 'team', 'reports', 'automations', 'connections', 'settings'].includes(page);
 
   return <AppCtx.Provider value={{ boot, ws, setWs, reloadBoot, toast, go, route }}><BusinessList.Provider value={businesses}>
     <div className="shell" dir={fa ? 'rtl' : 'ltr'}>
@@ -161,6 +166,7 @@ export default function App() {
                 <span>{tr('Chat and delegate work', 'گفت‌وگو و واگذاری کار')}</span></span></a>
           </div>
           {item('reports', tr('Report', 'ریپورت'), ChartNoAxesCombined)}
+          {item('automations', tr('Automations', 'کارهای خودکار'), CalendarClock)}
           {item('connections', tr('Connections', 'اتصال‌ها'), Plug)}
         </div>
         <details className="nav-more" ref={more} onKeyDown={e => { if (e.key === 'Escape' && e.currentTarget.open) { e.currentTarget.open = false; e.currentTarget.querySelector('summary')?.focus(); } }}>
@@ -191,6 +197,7 @@ export default function App() {
         {page === 'approvals' && <Approvals />}
         {page === 'team' && <Team />}
         {page === 'reports' && (!paidBusiness || linkedWorkspace) && <Reports />}
+        {page === 'automations' && <Automations />}
         {page === 'connections' && <Connections />}
         {page === 'settings' && <Settings />}
         {!known && <div className="page"><div className="empty"><div className="t">{tx('That page does not exist')}</div><p>{tx('The address may be mistyped.')}</p><a className="btn primary" href="#/desk">{tx('Back to Agency Director')}</a></div></div>}

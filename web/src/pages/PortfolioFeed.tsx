@@ -45,6 +45,7 @@ export function PanelChangeCard({ control, id, path, fa, reload }: {
     alert_min_results: ['Results needed before judging', 'حداقل نتیجه برای قضاوت'], ads_spend_plan: ['Spend plan', 'برنامهٔ هزینه'],
     ads_conversion_event: ['Conversion event', 'رویداد تبدیل'], ads_lead_quality: ['Lead quality', 'کیفیت سرنخ'],
     target_postcodes: ['Target postcodes', 'کدپستی‌های هدف'], report_target: ['Report target', 'هدف ریپورت'],
+    title: ['Name', 'نام کار'], instruction: ['Task', 'کار'],
     skill_name: ['Skill', 'مهارت'], description: ['When to use it', 'کاربرد'], instructions: ['Instructions', 'دستورالعمل'],
   };
   const submit = async (decision: 'confirm' | 'dismiss') => {
@@ -54,7 +55,7 @@ export function PanelChangeCard({ control, id, path, fa, reload }: {
     finally { setBusy(''); }
   };
   return <section className="dk-panel-change" dir={fa ? 'rtl' : 'ltr'}>
-    <strong dir="auto">{fa ? ({ 'Business profile': 'مشخصات کسب‌وکار', 'Business settings': 'تنظیمات کسب‌وکار', 'Model routing': 'انتخاب مدل' } as Record<string, string>)[control.title] ?? control.title : control.title}</strong>
+    <strong dir="auto">{fa ? ({ 'Business profile': 'مشخصات کسب‌وکار', 'Business settings': 'تنظیمات کسب‌وکار', 'Model routing': 'انتخاب مدل' } as Record<string, string>)[control.title] ?? control.title.replace(/^New automation(?=$|:)/, 'کار خودکار جدید').replace(/^Automation(?=:)/, 'کار خودکار').replace(/^Delete automation(?=:)/, 'حذف کار خودکار') : control.title}</strong>
     <dl>{control.fields.filter(field => JSON.stringify(field.before) !== JSON.stringify(field.after)).map(field => <div key={field.field}>
       <dt>{fields[field.field]?.[fa ? 1 : 0] ?? field.field}</dt><dd><del dir="auto">{shown(field.field, field.before)}</del><span aria-hidden>{fa ? ' ← ' : ' → '}</span><bdi>{shown(field.field, field.after)}</bdi></dd>
     </div>)}</dl>

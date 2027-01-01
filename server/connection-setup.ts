@@ -7,7 +7,7 @@ import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/
 import { callComposioConnect, connectAuthorization, connectBorrowers, connectOwners, removeConnectAuthorization, providerMessage, runComposioReads, runComposioTool, saveConnectAccounts, shareConnectAuthorization } from './composio-connect.ts';
 
 export const SETUP_TARGETS = ['google-ads', 'meta-ads', 'ga4', 'gsc', 'composio', 'crm', 'tracking', 'chatgpt', 'claude',
-  'openai', 'gemini', 'openrouter', 'custom', 'models', 'schedule', 'workspace', 'check', 'directory', 'approvals', 'reports', 'activity', 'phone', 'other'] as const;
+  'openai', 'gemini', 'openrouter', 'custom', 'models', 'schedule', 'workspace', 'check', 'directory', 'approvals', 'reports', 'activity', 'phone', 'other', 'profile'] as const;
 export type SetupTarget = typeof SETUP_TARGETS[number];
 const setupNames: [SetupTarget, RegExp, string, string][] = [
   ['google-ads', /google\s*ads|گوگل\s*اد[زس]/i, 'Google Ads', 'گوگل ادز'],

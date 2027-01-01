@@ -11,21 +11,23 @@
 
 **A marketing agency panel that runs on your own computer. AI specialists do the analysis and prepare the changes. You approve each one before it touches an ad account.**
 
-> **The name:** Shahkelid is written **شاه‌کلید** in Persian. It means "master key", the one key that opens every door.
-
-Shahkelid is for one owner who manages one or more businesses. You talk to an Agency Director in English or Persian. It hands work to specialists for Meta Ads, Google Ads and SEO, and brings back reports and proposed changes.
+Shahkelid is for one owner who manages one or more businesses. You talk to an Agency Director. It hands work to specialists for Meta Ads, Google Ads and SEO, and brings back reports and proposed changes.
 
 ![A proposed budget change waiting for approval in the Agency Director chat](docs/images/director.png)
 
 ## What it does
 
 - **One chat for the whole agency.** Ask for a report, an audit, a new campaign or an edit. Work on one business or compare several.
-- **Specialists with managers.** 11 agent roles and 28 workflows cover paid ads, SEO, reporting and strategy. Managers check the specialists' work.
+- **It tells you what to do next.** The Director looks at the state of the business, recommends one step and does it when you agree.
+- **Specialists with skills and managers.** 11 agent roles, each with its own playbooks, and 28 workflows cover paid ads, SEO, reporting and strategy. Managers check the specialists' work.
 - **Approval before every change.** Agents only propose. You approve one action, the panel applies it and reads the result back from the account.
 - **Reports from real figures.** The panel reads daily campaign figures itself, without a model, and shows trends, comparisons and what needs attention.
 - **Your choice of model.** Sign in with Claude or ChatGPT, or use an API key for Anthropic, OpenAI, Gemini, OpenRouter or a compatible service.
-- **Runs on a schedule.** Daily ad checks and weekly reviews, with optional Telegram alerts. Every schedule starts switched off.
+- **Automations you can check.** Daily ad checks, weekly reviews and tasks in your own words. One page shows when each runs next and how it went. Every ready-made check starts switched off, and Telegram alerts are optional.
+- **Ready for a new business.** A few starting questions prepare its brief and project files, and every agent works from them.
 - **Practice cases.** Test an agent against fixed situations with known answers before you trust it.
+
+![The Automations page with the next run and last result of each task](docs/images/automations.png)
 
 ![A 30-day business report with its target, figures and daily chart](docs/images/report.png)
 
@@ -69,7 +71,7 @@ flowchart LR
 | Folder | Contents |
 | --- | --- |
 | `server/` | Express API, SQLite storage, agent engine, scheduler and policy checks |
-| `web/` | React interface in English and Persian |
+| `web/` | React interface |
 | `skills/` | Marketing playbooks the agents share |
 | `evals/` | Practice cases for the agents |
 | `deploy/` | systemd and Caddy templates for a private server |

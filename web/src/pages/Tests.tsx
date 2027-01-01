@@ -37,7 +37,7 @@ function TestCase({ c, costLine, onRun, onOpenRun }: { c: any; costLine: string;
   </div>;
 }
 
-/** The Tests view of Team and schedules: every agent's tests, the last result of each, and a button to run them. */
+/** The Tests view of Team and activity: every agent's tests, the last result of each, and a button to run them. */
 export function Tests({ openAgent, onOpenAgent }: { openAgent?: string; onOpenAgent: (id: string | null) => void }) {
   const { boot, ws, toast } = useApp();
   const { data, error, reload } = useData<any>(`/ws/${ws.id}/tests`, ['test']);

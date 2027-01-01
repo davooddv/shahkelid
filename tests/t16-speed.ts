@@ -154,7 +154,8 @@ assert.match(stopped.text, /متوقف کردم/); assert.equal(one("SELECT coun
 // An answer without a review of its own accord still offers one, only for the platform it was about.
 const plainChat = createThread(id); model = () => ({});
 assert.deepEqual((await say('How are my Google ads doing?', plainChat)).meta.choices, ['Start the full Google Ads review']);
-assert.deepEqual((await say('Who are you?', plainChat)).meta.choices, []);
+assert.deepEqual((await say('Who are you?', plainChat)).meta.choices, ['Ask me the starting questions'], 'any other answer offers the one next step');
+assert.deepEqual((await say('And what can you do?', plainChat)).meta.choices, [], 'and does not repeat it in the next answer');
 model = () => ({ pipeline_id: 'gads-review', message: 'Starting.' });
 // Asking for changes still starts the review.
 const other = createThread(id);
